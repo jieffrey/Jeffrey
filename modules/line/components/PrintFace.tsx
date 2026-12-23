@@ -31,6 +31,33 @@ const STACK_PILLS = [
   { label: "Tailwind", x: 60, y: 128, rotate: -3, bg: "teal", fg: "ink-static" },
 ];
 
+/** Sorting bins on the SWMS print, one per class of the model. */
+const BINS = [
+  { key: "organic", x: 22, bg: "teal", fg: "ink-static" },
+  { key: "paper", x: 118, bg: "blue", fg: "print" },
+  { key: "plastic", x: 214, bg: "orange", fg: "ink-static" },
+] as const;
+
+/** Book spines on the library print. */
+const BOOKS = [
+  { x: 18, width: 24, height: 104, bg: "ink-static" },
+  { x: 45, width: 32, height: 86, bg: "orange" },
+  { x: 80, width: 20, height: 112, bg: "print" },
+  { x: 103, width: 28, height: 94, bg: "pink" },
+  { x: 134, width: 22, height: 106, bg: "blue" },
+];
+
+/** A made-up 7 × 7 code: three finder corners plus some noise. */
+const QR = [
+  "1110111",
+  "1010101",
+  "1110111",
+  "0101100",
+  "1110101",
+  "1010010",
+  "1110111",
+];
+
 const TROPHY_X = [40, 130, 220];
 const MINI_HEAT = miniHeatLevels();
 
@@ -102,6 +129,88 @@ export default function PrintFace({ face, title, cover }: PrintFaceProps) {
         <Art className={s.fMst} cover={cover}>
           <span className={s.gps} />
           <span className={cn(s.title, "max-w-[9ch]")}>{title}</span>
+        </Art>
+      );
+    case "swms":
+      return (
+        <Art className={s.fSwms} cover={cover}>
+          {BINS.map((bin) => (
+            <span
+              key={bin.key}
+              className={s.bin}
+              style={{ left: bin.x, background: token(bin.bg), color: token(bin.fg) }}
+            >
+              {t(`bins.${bin.key}`)}
+            </span>
+          ))}
+          {heading}
+        </Art>
+      );
+    case "absensi":
+      return (
+        <Art className={s.fAbsensi} cover={cover}>
+          <svg className={s.clock} width="116" height="116" viewBox="0 0 116 116">
+            <circle
+              cx="58"
+              cy="58"
+              r="54"
+              fill={token("print")}
+              stroke={token("ink-static")}
+              strokeWidth="4"
+            />
+            <path
+              d="M58 58 36 47M58 58V20"
+              fill="none"
+              stroke={token("ink-static")}
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            <circle cx="58" cy="58" r="6" fill={token("orange")} />
+          </svg>
+          <span className={s.clockCard}>
+            <span>{t("clockIn")}</span>
+            <b>09:00</b>
+            <i>{t("onTime")}</i>
+          </span>
+          {heading}
+        </Art>
+      );
+    case "library":
+      return (
+        <Art className={s.fLibrary} cover={cover}>
+          {BOOKS.map((book) => (
+            <span
+              key={book.x}
+              className={s.book}
+              style={{
+                left: book.x,
+                width: book.width,
+                height: book.height,
+                background: token(book.bg),
+              }}
+            />
+          ))}
+          <span className={s.shelf} />
+          <span className={s.qrCard}>
+            <svg width="70" height="70" viewBox="0 0 7 7" shapeRendering="crispEdges">
+              {QR.flatMap((row, y) =>
+                Array.from(row, (cell, x) =>
+                  cell === "1" ? (
+                    <rect
+                      key={`${x}-${y}`}
+                      x={x}
+                      y={y}
+                      width="1"
+                      height="1"
+                      fill={token("ink-static")}
+                    />
+                  ) : null,
+                ),
+              )}
+            </svg>
+            <span>{t("scanToBorrow")}</span>
+          </span>
+          {heading}
         </Art>
       );
     case "now":

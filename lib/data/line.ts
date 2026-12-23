@@ -35,13 +35,13 @@ const projectPrints: LinePrint[] = PROJECTS.map((project) => ({
   target: "work",
 }));
 
-/** The eight prints, in hanging order. */
+/** The prints in hanging order: About, every project, then the sections. */
 export const LINE_PRINTS: LinePrint[] = [
   {
     id: "about",
     face: "about",
-    title: same("Kalsah"),
-    faceTitle: same("Kalsah"),
+    title: same("Jeffrey"),
+    faceTitle: same("Jeffrey"),
     caption: { en: "About", id: "Tentang" },
     target: "about",
   },

@@ -277,6 +277,19 @@
   letter-spacing: -0.02em;
 }
 
+/* Covers crop the sides on tall cards, so the ticket is shorter and centered. */
+.cover .ticket {
+  top: 60px;
+  right: 66px;
+  left: 66px;
+  padding: 0 20px;
+  font-size: 10px;
+}
+
+.cover .ticket b {
+  font-size: 22px;
+}
+
 /* mountain safety tracker */
 .fMst {
   background-color: var(--color-teal);
@@ -315,6 +328,133 @@
     transform: scale(1.8);
     opacity: 0;
   }
+}
+
+/* swms */
+.fSwms {
+  background: var(--color-yellow);
+}
+
+.bin {
+  position: absolute;
+  top: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 104px;
+  border-radius: 4px 4px 14px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Lid. */
+.bin::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: -5px;
+  left: -5px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--color-ink-static);
+}
+
+/* The bin the photo belongs to is open. */
+.bin:nth-child(2)::before {
+  transform: translateY(-8px) rotate(-9deg);
+  transform-origin: 0 100%;
+}
+
+/* Covers crop the top on wide cards; keep the lids in view. */
+.cover .bin {
+  top: 64px;
+}
+
+/* absensi */
+.fAbsensi {
+  background: var(--color-lime);
+}
+
+.clock {
+  position: absolute;
+  top: 28px;
+  left: 24px;
+}
+
+.clockCard {
+  position: absolute;
+  top: 40px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 140px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--color-ink-static);
+  color: var(--color-paper-static);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  transform: rotate(4deg);
+}
+
+.clockCard b {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.clockCard i {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-lime);
+  color: var(--color-ink-static);
+  font-style: normal;
+}
+
+/* tb smart library */
+.fLibrary {
+  background: var(--color-violet-2);
+}
+
+.book {
+  position: absolute;
+  bottom: 62px;
+  border-radius: 3px 3px 0 0;
+}
+
+.shelf {
+  position: absolute;
+  bottom: 56px;
+  left: 0;
+  width: 172px;
+  height: 6px;
+  background: var(--color-ink-static);
+}
+
+.qrCard {
+  position: absolute;
+  top: 30px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 10px;
+  border-radius: 10px;
+  background: var(--color-print);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre-line;
+  transform: rotate(5deg);
 }
 
 /* now */

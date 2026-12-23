@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 
 interface DetailShellProps {
   back: { href: string; label: string };
@@ -92,13 +93,27 @@ export function DetailMeta({ label, children }: { label: string; children: React
   );
 }
 
-export function DetailBlock({ title, children }: { title: string; children: ReactNode }) {
+export function DetailBlock({
+  title,
+  wide,
+  children,
+}: {
+  title: string;
+  /** Use the full column instead of the reading measure (galleries). */
+  wide?: boolean;
+  children: ReactNode;
+}) {
   return (
     <section>
       <h2 className="text-[clamp(28px,3.4vw,44px)] leading-tight font-extrabold tracking-[-0.03em]">
         {title}
       </h2>
-      <div className="mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
+      <div
+        className={cn(
+          "mt-4 text-lg leading-relaxed text-muted",
+          !wide && "max-w-[62ch]",
+        )}
+      >
         {children}
       </div>
     </section>

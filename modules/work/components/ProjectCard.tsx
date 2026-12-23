@@ -9,11 +9,22 @@ import { motionOn } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import CoverFace from "@/modules/line/components/CoverFace";
 
+export type ProjectRank = "primary" | "secondary" | "tertiary";
+
+const SPAN: Record<ProjectRank, string> = {
+  primary: "min-[961px]:col-span-7 min-[961px]:row-span-2",
+  secondary: "min-[961px]:col-span-5 min-[961px]:col-start-8",
+  tertiary: "min-[961px]:col-span-4 min-[961px]:mt-10",
+};
+
 interface ProjectCardProps {
   project: Project;
   index: number;
-  /** Primary card: 7 columns × 2 rows with 560px art. */
-  primary?: boolean;
+  /**
+   * Place in the hierarchy: primary (7 columns × 2 rows, 560px art),
+   * secondary (5 columns) or tertiary (4 columns, row of three).
+   */
+  rank: ProjectRank;
 }
 
 /**
@@ -21,7 +32,10 @@ interface ProjectCardProps {
  * curtain from the bottom, has inner parallax, and tilts in 3D toward the
  * cursor (±14°, elastic return).
  */
-export default function ProjectCard({ project, index, primary }: ProjectCardProps) {
+export default function ProjectCard({ project, index, rank }: ProjectCardProps) {
+  const primary = rank === "primary";
+  // Cards of one row reveal one after the other.
+  const order = rank === "tertiary" ? index % 3 : index;
   const t = useTranslations("work");
   const locale = useLocale();
   const format = useFormatter();
@@ -42,7 +56,7 @@ export default function ProjectCard({ project, index, primary }: ProjectCardProp
           clipPath: "inset(0% 0% 0% 0% round 24px)",
           duration: 1.5,
           ease: "expo.inOut",
-          delay: index * 0.14,
+          delay: order * 0.14,
           scrollTrigger: { trigger: card, start: "top 85%" },
         },
       );
@@ -67,7 +81,7 @@ export default function ProjectCard({ project, index, primary }: ProjectCardProp
         stagger: 0.08,
         duration: 1.1,
         ease: "expo.out",
-        delay: 0.35 + index * 0.14,
+        delay: 0.35 + order * 0.14,
         scrollTrigger: { trigger: card, start: "top 85%" },
       });
 
@@ -97,10 +111,10 @@ export default function ProjectCard({ project, index, primary }: ProjectCardProp
         card.removeEventListener("pointerleave", onLeave);
       };
     },
-    { scope: root, dependencies: [index] },
+    { scope: root, dependencies: [order] },
   );
 
-  const rank = [
+  const label = [
     format.number(index + 1, { minimumIntegerDigits: 2 }),
     primary ? t("rank.featured") : null,
     t(`rank.${project.type}`),
@@ -116,16 +130,14 @@ export default function ProjectCard({ project, index, primary }: ProjectCardProp
       aria-label={t("open", { title: project.title })}
       className={cn(
         "group relative col-span-12 flex flex-col gap-3.5 grid-on:outline-[1.5px] grid-on:outline-offset-[6px] grid-on:outline-blue grid-on:outline-dashed",
-        primary
-          ? "min-[961px]:col-span-7 min-[961px]:row-span-2"
-          : "min-[961px]:col-span-5 min-[961px]:col-start-8",
+        SPAN[rank],
       )}
     >
       <span
         aria-hidden
         className="absolute top-3 left-3 z-10 hidden rounded bg-blue px-2 py-1 font-mono text-[11px] text-print uppercase grid-on:block"
       >
-        {primary ? t("overlay.primary") : t("overlay.secondary")}
+        {t(`overlay.${rank}`)}
       </span>
       <div
         ref={art}
@@ -139,7 +151,7 @@ export default function ProjectCard({ project, index, primary }: ProjectCardProp
         </div>
       </div>
       <span data-text className="font-mono text-xs tracking-chip text-muted uppercase">
-        {rank}
+        {label}
       </span>
       <h3
         data-text

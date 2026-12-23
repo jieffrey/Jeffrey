@@ -54,7 +54,7 @@ export default async function AchievementDetailPage({ params }: PageProps) {
   return (
     <DetailShell
       back={{ href: "/#cabinet", label: t("achievementDetail.back") }}
-      eyebrow={[kind, achievement.date]}
+      eyebrow={[kind, localize(achievement.date, locale)]}
       title={title}
       lead={localize(achievement.about, locale)}
       hero={<AchievementObject kind={achievement.kind} size={160} className="size-full" />}
@@ -64,7 +64,9 @@ export default async function AchievementDetailPage({ params }: PageProps) {
           <DetailMeta label={t("achievementDetail.issuer")}>
             {localize(achievement.issuer, locale)}
           </DetailMeta>
-          <DetailMeta label={t("achievementDetail.date")}>{achievement.date}</DetailMeta>
+          <DetailMeta label={t("achievementDetail.date")}>
+            {localize(achievement.date, locale)}
+          </DetailMeta>
           {achievement.credentialUrl && (
             <DetailMeta label={t("achievementDetail.credential")}>
               <a
@@ -85,27 +87,20 @@ export default async function AchievementDetailPage({ params }: PageProps) {
         title: localize(next.title, locale),
       }}
     >
-      <DetailBlock title={t("achievementDetail.about")}>
-        <p>{localize(achievement.about, locale)}</p>
-      </DetailBlock>
       <DetailBlock title={t("achievementDetail.built")}>
         <p>{localize(achievement.built, locale)}</p>
       </DetailBlock>
-      <DetailBlock title={t("achievementDetail.proof")}>
-        {achievement.image ? (
+      {achievement.image && (
+        <DetailBlock title={t("achievementDetail.proof")}>
           <Image
-            src={achievement.image}
+            src={achievement.image.src}
             alt={t("achievementDetail.proofAlt", { title })}
-            width={1200}
-            height={850}
+            width={achievement.image.width}
+            height={achievement.image.height}
             className="h-auto w-full rounded-2xl border border-hair"
           />
-        ) : (
-          <p className="rounded-2xl border border-dashed border-ink/30 px-6 py-12 text-center font-mono text-xs tracking-chip text-muted uppercase">
-            {t("achievementDetail.proofEmpty")}
-          </p>
-        )}
-      </DetailBlock>
+        </DetailBlock>
+      )}
     </DetailShell>
   );
 }
