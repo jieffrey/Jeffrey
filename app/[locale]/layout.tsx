@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { LOADER_BOOT_SCRIPT } from "@/lib/loader";
-import { OG_LOCALES, SITE_URL } from "@/lib/site";
+import { OG_LOCALES, SITE_URL, ogImage } from "@/lib/site";
 import Providers from "@/common/components/providers/Providers";
 import Cursor from "@/common/components/hud/Cursor";
 import Hud from "@/common/components/hud/Hud";
@@ -50,7 +50,9 @@ export async function generateMetadata({
       alternateLocale: routing.locales
         .filter((l) => l !== locale)
         .map((l) => OG_LOCALES[l]),
+      images: [ogImage("home")],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 

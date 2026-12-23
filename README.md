@@ -106,6 +106,7 @@ To change what the site says, edit `lib/data/`. A project looks like this:
 - Add an entry to `lib/data/projects.ts`. Its position decides the size of its card.
 - Put screenshots in `public/images/projects/<slug>/` and list them in `screenshots`.
 - The device mockups in Work and on the case-study pages are scenes in `modules/work/components/ProjectMockup.tsx`. A new project needs one there: pick the screens, place them, add a sticker.
+- Add a 1200 × 630 link preview at `public/images/og/<slug>.jpg`.
 - Write every text in both `en` and `id`; the type check fails if one is missing.
 
 Colors, type, grids and motion rules are in [DESIGN.md](DESIGN.md).
