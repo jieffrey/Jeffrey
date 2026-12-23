@@ -15,7 +15,7 @@ const SLOPE = Math.tan((30 * Math.PI) / 180) * 0.55;
 const ITEM_WIDTH = 240;
 
 /**
- * 06 — The Cabinet. Diagonal grid: achievements sit along a 30° axis over a
+ * 07 — The Cabinet. Diagonal grid: achievements sit along a 30° axis over a
  * diagonal hairline pattern.
  *
  * From 961px up the section pins for 170% and the track travels along the

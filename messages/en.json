@@ -171,6 +171,12 @@
       }
     }
   },
+  "experience": {
+    "nav": "Roles",
+    "grid": "Manuscript grid · 1 text block + margin notes",
+    "title": "Where I've <em>worked.</em>",
+    "project": "See {title}"
+  },
   "stack": {
     "nav": "Stack",
     "grid": "Radial grid · 3 rings · 30° spokes",

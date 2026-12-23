@@ -86,9 +86,10 @@ Each section commits to one named grid and shows it in its eyebrow, e.g.
 | 02 | Now | Modular | 12 cols, `grid-auto-rows: 88px`, gap 16 |
 | 03 | Work | Hierarchical | 12 cols: 1 primary (cols 1–7, 2 rows) + 2 secondary (cols 8–12) + 3 tertiary (4 cols each) |
 | 04 | About | Baseline + Column | 8pt baseline, 12 cols, statement cols 1–9, notes cols 10–12 |
-| 05 | Stack | Radial | 3 rings (22% / 35% / 48%) + 30° spokes |
-| 06 | Cabinet | Diagonal | items along a 30° axis |
-| 07 | Contact | Axial | everything centered on one vertical axis |
+| 05 | Roles | Manuscript | one text block (cols 4–12), margin notes (cols 1–3) |
+| 06 | Stack | Radial | 3 rings (22% / 35% / 48%) + 30° spokes |
+| 07 | Cabinet | Diagonal | items along a 30° axis |
+| 08 | Contact | Axial | everything centered on one vertical axis |
 
 ### Grid mode
 
@@ -96,7 +97,7 @@ The `GRID` chip (state in `common/stores/grid.ts`, persisted in localStorage) se
 `data-grid="on"` on `<html>`. Sections style their overlay with the `grid-on:`
 Tailwind variant: 12-column and 88px module overlays (Now), column overlay and
 PRIMARY / SECONDARY outlines (Work), column overlay and stronger baseline lines
-(About), solid blue rings and spokes (Stack), blue diagonals and axis (Cabinet),
+(About), margin and text block outlines (Roles), solid blue rings and spokes (Stack), blue diagonals and axis (Cabinet),
 lime axis and outlines (Contact), blue rope and vanishing point (The Line).
 Overlay tint: `--gridline`.
 

@@ -4,6 +4,7 @@ import TheLine from "@/modules/line/components/TheLine";
 import Now from "@/modules/now/components/Now";
 import Work from "@/modules/work/components/Work";
 import About from "@/modules/about/components/About";
+import Experience from "@/modules/experience/components/Experience";
 import StackOrbit from "@/modules/stack/components/StackOrbit";
 import Cabinet from "@/modules/cabinet/components/Cabinet";
 import Contact from "@/modules/contact/components/Contact";
@@ -24,6 +25,7 @@ export default async function HomePage({
       <Now github={github} />
       <Work />
       <About />
+      <Experience />
       <StackOrbit />
       <Cabinet />
       <Contact />

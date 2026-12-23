@@ -171,6 +171,12 @@
       }
     }
   },
+  "experience": {
+    "nav": "Peran",
+    "grid": "Grid manuskrip · 1 blok teks + catatan tepi",
+    "title": "Tempat saya <em>bekerja.</em>",
+    "project": "Lihat {title}"
+  },
   "stack": {
     "nav": "Stack",
     "grid": "Grid radial · 3 cincin · jari-jari 30°",

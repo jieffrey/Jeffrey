@@ -11,7 +11,7 @@ const BUTTON =
   "inline-flex h-[52px] items-center gap-2.5 rounded-full px-6 text-base font-semibold";
 
 /**
- * 07 — Contact. Axial grid: everything is centered on one vertical axis line.
+ * 08 — Contact. Axial grid: everything is centered on one vertical axis line.
  * The surface is ink in both themes.
  *
  * The ink floods in as a circle expanding from the bottom center (clip-path

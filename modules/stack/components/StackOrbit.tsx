@@ -50,7 +50,7 @@ const token = (name: string) => `var(--color-${name})`;
 const LABEL_TOP = ["27%", "14%", "1.4%"];
 
 /**
- * 05 — Stack. Radial grid: three concentric rings (radius 22% / 35% / 48% of
+ * 06 — Stack. Radial grid: three concentric rings (radius 22% / 35% / 48% of
  * the container) and 30° spokes around a lime "TS" core.
  *
  * The section pins for 160%. The core spins in, rings expand and spokes

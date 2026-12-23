@@ -18,8 +18,8 @@ import ThemeToggle from "./ThemeToggle";
 /**
  * Fixed heads-up display present on every page, laid out as in the
  * prototype: logo top-left, counter top-right, nav bottom-center, CAMERA
- * bottom-left, toggles bottom-right. Below 720px the corner chips sit above
- * the nav.
+ * bottom-left, toggles bottom-right. Below 1160px, where the nav would run into
+ * them, the corner chips sit above the nav.
  */
 export default function Hud() {
   const t = useTranslations("hud");
@@ -48,7 +48,7 @@ export default function Hud() {
         <SectionCounter />
       </header>
 
-      <div className="pointer-events-none fixed inset-x-5 bottom-[72px] z-50 flex items-center justify-between gap-2 min-[720px]:bottom-5">
+      <div className="pointer-events-none fixed inset-x-5 bottom-[72px] z-50 flex items-center justify-between gap-2 min-[1160px]:bottom-5">
         <div className="flex items-center gap-2">
           {lineMode === "scene" && <CameraPanel />}
         </div>
