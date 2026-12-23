@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { ogImage } from "@/lib/site";
 import { ACHIEVEMENTS, getAchievement } from "@/lib/data/achievements";
 import { localize } from "@/lib/data/localized";
 import DetailShell, { DetailBlock, DetailMeta } from "@/common/components/detail/DetailShell";
@@ -36,7 +37,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         "x-default": `/${routing.defaultLocale}${path}`,
       },
     },
-    openGraph: { title, description, url: `/${locale}${path}`, type: "article" },
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}${path}`,
+      type: "article",
+      images: [ogImage("home")],
+    },
   };
 }
 
