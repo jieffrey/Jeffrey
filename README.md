@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# jeffreystudios
 
-## Getting Started
+My portfolio: web and mobile projects hung on a 3D clothesline, with a dashboard that shows real GitHub and Spotify data. In English and Indonesian.
 
-First, run the development server:
+**[itsjieffrey.vercel.app](https://itsjieffrey.vercel.app)**
+
+![The Line: project prints hanging on a 3D clothesline](docs/images/the-line.webp)
+
+| Now | Work |
+|---|---|
+| ![Dashboard with GitHub contributions, languages and Spotify](docs/images/now.webp) | ![Project cards in a hierarchical grid](docs/images/work.webp) |
+
+## What's inside
+
+Every section is laid out on its own named grid. Press **GRID** on the site to see them.
+
+| # | Section | Grid | What it shows |
+|---|---|---|---|
+| 01 | The Line | Spatial | Prints on a CSS 3D clothesline that sway as you scroll |
+| 02 | Now | Modular | GitHub stats, what I'm listening to and what I'm building |
+| 03 | Work | Hierarchical | Six projects, each with a case study at `/work/[slug]` |
+| 04 | About | Baseline + column | Who I am |
+| 05 | Roles | Manuscript | Where I've worked |
+| 06 | Stack | Radial | The tools I use, in orbit |
+| 07 | Cabinet | Diagonal | Certificates and achievements, at `/achievements/[slug]` |
+| 08 | Contact | Axial | How to reach me |
+
+It also has a light and a dark theme, and a calm version without the 3D scene or loader for people who prefer reduced motion.
+
+## Built with
+
+- **Next.js 16**, React 19 and TypeScript
+- **Tailwind CSS 4** with design tokens
+- **GSAP**, Motion and Lenis for the animation
+- **bklit** for the charts
+- **next-intl** for the two languages
+- Zustand for the small bits of shared state
+
+## Run it
+
+You need [Bun](https://bun.sh).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+git clone https://github.com/jieffrey/Jeffrey.git
+cd Jeffrey
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [localhost:3000](http://localhost:3000). It works without any configuration; the Spotify tile just stays empty.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env`. All of them are optional locally.
 
-## Learn More
+| Variable | What it does |
+|---|---|
+| `DOMAIN` | Public URL of the site without a trailing slash. Set it in production, or the metadata points to localhost. |
+| `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | From your app in the [Spotify dashboard](https://developer.spotify.com/dashboard) |
+| `SPOTIFY_REFRESH_TOKEN` | Written by `bun run spotify:connect` |
+| `GITHUB_TOKEN` | Raises the GitHub rate limit. Needs no scopes. |
 
-To learn more about Next.js, take a look at the following resources:
+### Connect Spotify
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create an app in the Spotify dashboard with the redirect URI `http://127.0.0.1:8888/callback`.
+2. Put the client ID and secret in `.env`.
+3. Run `bun run spotify:connect`, open the link it prints and allow access.
+4. Add the same three variables to your hosting provider.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The refresh token expires after six months. When the tile goes quiet, repeat steps 3 and 4.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | What it does |
+|---|---|
+| `bun dev` | Development server |
+| `bun run build` | Production build |
+| `bun run check` | Translation keys, types and lint. Run it before a commit. |
+| `bun run spotify:connect` | Gets a Spotify refresh token |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Where things are
+
+```
+app/            Routes: home, /work/[slug], /achievements/[slug], /api/now-playing
+modules/        One folder per section of the home page
+common/         Shared parts: HUD, detail pages, providers, stores
+components/     bklit charts
+hooks/          Scroll, 3D scene and media query hooks
+lib/data/       All content: projects, roles, achievements, stack
+messages/       Interface text in English and Indonesian
+```
+
+To change what the site says, edit `lib/data/`. A project looks like this:
+
+- Add an entry to `lib/data/projects.ts`. Its position decides the size of its card.
+- Put screenshots in `public/images/projects/<slug>/` and list them in `screenshots`.
+- Write every text in both `en` and `id`; the type check fails if one is missing.
+
+Colors, type, grids and motion rules are in [DESIGN.md](DESIGN.md).
+
+## Where the numbers come from
+
+GitHub data comes from public endpoints and refreshes every hour (languages once a day). If GitHub can't be reached, the site shows the last saved snapshot with its date. Spotify is checked every 30 seconds while the dashboard is on screen.
+
+## Credits
+
+Fonts: Bricolage Grotesque, Instrument Serif and JetBrains Mono, all under the SIL Open Font License. Charts are based on [bklit](https://bklit.com).
