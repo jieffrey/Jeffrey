@@ -56,11 +56,22 @@ Copy `.env.example` to `.env`. All of them are optional locally.
 | Variable | What it does |
 |---|---|
 | `DOMAIN` | Public URL of the site, used in the metadata. On Vercel it falls back to the project's production domain. |
+| `DISCORD_USER_ID` | Shows what Discord says I'm listening to on Spotify |
 | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | From your app in the [Spotify dashboard](https://developer.spotify.com/dashboard) |
 | `SPOTIFY_REFRESH_TOKEN` | Written by `bun run spotify:connect` |
 | `GITHUB_TOKEN` | Raises the GitHub rate limit. Needs no scopes. |
 
 ### Connect Spotify
+
+**With a free account**, through Discord and [Lanyard](https://github.com/Phineas/lanyard):
+
+1. Connect Spotify in Discord (Settings → Connections) and show it as your status.
+2. Join the [Lanyard server](https://discord.gg/UrXF2cfJ7F).
+3. Set `DISCORD_USER_ID` to your Discord user ID.
+
+The tile shows the current track while Discord is open.
+
+**With Premium**, straight from Spotify. This also shows the last track played:
 
 1. Create an app in the Spotify dashboard with the redirect URI `http://127.0.0.1:8888/callback`.
 2. Put the client ID and secret in `.env`.

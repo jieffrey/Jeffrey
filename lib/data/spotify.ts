@@ -1,12 +1,17 @@
 import "server-only";
 
 /**
- * Spotify data for the Now dashboard: the current track, or the last one
- * played. Served by /api/now-playing, which the tile polls.
+ * Spotify data for the Now dashboard. Served by /api/now-playing, which the
+ * tile polls. There are two sources:
  *
- * Needs SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN.
- * Run `bun run spotify:connect` to get the last one; Spotify makes refresh
- * tokens expire after six months, so run it again when the tile goes quiet.
+ * - Discord, through Lanyard (DISCORD_USER_ID). Works with a free Spotify
+ *   account, but only knows the current track, and only while Discord is open.
+ * - The Spotify Web API (SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and
+ *   SPOTIFY_REFRESH_TOKEN). Also knows the last track, but since March 2026 the
+ *   owner of the app needs Premium. Run `bun run spotify:connect` to get the
+ *   token, and again after six months, when it expires.
+ *
+ * Discord is asked first; the Web API fills in when it has nothing.
  */
 
 export interface SpotifyTrack {
@@ -98,34 +103,80 @@ function toTrack(track: ApiTrack): SpotifyTrack {
   };
 }
 
+/** What Discord shows as "Listening to Spotify". See github.com/Phineas/lanyard. */
+interface LanyardPresence {
+  spotify: {
+    /** Null for local files. */
+    track_id: string | null;
+    song: string;
+    /** Several artists are separated by "; ". */
+    artist: string;
+    album_art_url: string | null;
+    /** Start and end of the track, in Unix ms. */
+    timestamps: { start: number; end: number };
+  } | null;
+}
+
+async function fromDiscord(): Promise<SpotifyNowPlaying> {
+  const id = process.env.DISCORD_USER_ID;
+  if (!id) return NOTHING;
+  const response = await fetch(`https://api.lanyard.rest/v1/users/${id}`, {
+    cache: "no-store",
+  });
+  // 404 means the account hasn't joined the Lanyard server.
+  if (!response.ok) throw new Error(`lanyard: ${response.status}`);
+  const { data }: { data: LanyardPresence } = await response.json();
+  if (!data.spotify) return NOTHING;
+
+  const { track_id: trackId, song, artist, album_art_url, timestamps } = data.spotify;
+  return {
+    isPlaying: true,
+    progressMs: Math.max(0, Date.now() - timestamps.start),
+    track: {
+      title: song,
+      artist: artist.replaceAll("; ", ", "),
+      albumArtUrl: album_art_url,
+      url: trackId && `https://open.spotify.com/track/${trackId}`,
+      durationMs: timestamps.end - timestamps.start,
+    },
+  };
+}
+
+async function fromWebApi(): Promise<SpotifyNowPlaying> {
+  const token = await getAccessToken();
+  if (!token) return NOTHING;
+
+  const current = await player<{
+    is_playing: boolean;
+    progress_ms: number | null;
+    item: ApiTrack | null;
+  }>("currently-playing", token);
+  // Podcast episodes and ads have no artist or album; skip them.
+  if (current?.item?.type === "track") {
+    return {
+      isPlaying: current.is_playing,
+      progressMs: current.progress_ms ?? 0,
+      track: toTrack(current.item),
+    };
+  }
+
+  const recent = await player<{ items: { track: ApiTrack }[] }>(
+    "recently-played?limit=1",
+    token,
+  );
+  const last = recent?.items[0]?.track;
+  return last ? { ...NOTHING, track: toTrack(last) } : NOTHING;
+}
+
 /** The single entry point /api/now-playing uses. Never throws. */
 export async function getSpotify(): Promise<SpotifyNowPlaying> {
-  try {
-    const token = await getAccessToken();
-    if (!token) return NOTHING;
-
-    const current = await player<{
-      is_playing: boolean;
-      progress_ms: number | null;
-      item: ApiTrack | null;
-    }>("currently-playing", token);
-    // Podcast episodes and ads have no artist or album; skip them.
-    if (current?.item?.type === "track") {
-      return {
-        isPlaying: current.is_playing,
-        progressMs: current.progress_ms ?? 0,
-        track: toTrack(current.item),
-      };
+  for (const source of [fromDiscord, fromWebApi]) {
+    try {
+      const playing = await source();
+      if (playing.track) return playing;
+    } catch (error) {
+      console.warn("[spotify]", error);
     }
-
-    const recent = await player<{ items: { track: ApiTrack }[] }>(
-      "recently-played?limit=1",
-      token,
-    );
-    const last = recent?.items[0]?.track;
-    return last ? { ...NOTHING, track: toTrack(last) } : NOTHING;
-  } catch (error) {
-    console.warn("[spotify]", error);
-    return NOTHING;
   }
+  return NOTHING;
 }
