@@ -248,6 +248,10 @@
     },
     "steps": "Alurnya"
   },
+  "achievementArt": {
+    "duolingo": "Duolingo Score · Inggris",
+    "merges": "128 pull request di-merge"
+  },
   "achievementDetail": {
     "back": "Lemari",
     "kind": "Jenis",

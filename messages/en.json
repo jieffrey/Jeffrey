@@ -248,6 +248,10 @@
     },
     "steps": "How it works"
   },
+  "achievementArt": {
+    "duolingo": "Duolingo Score · English",
+    "merges": "128 merged pull requests"
+  },
   "achievementDetail": {
     "back": "The Cabinet",
     "kind": "Type",

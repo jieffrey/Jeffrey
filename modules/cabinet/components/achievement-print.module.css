@@ -1,0 +1,210 @@
+/* Achievements on the line. 1em = 1/90 of the stage; see AchievementPrint.tsx. */
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    120% 90% at 18% 0%,
+    color-mix(in srgb, var(--color-print) 45%, transparent),
+    transparent 60%
+  );
+  color: var(--color-ink-static);
+}
+
+.violet {
+  --bg: var(--color-violet-2);
+}
+
+.blue {
+  --bg: var(--color-blue);
+}
+
+.teal {
+  --bg: var(--color-teal);
+}
+
+.yellow {
+  --bg: var(--color-yellow);
+}
+
+.lime {
+  --bg: var(--color-lime);
+}
+
+.pink {
+  --bg: var(--color-pink);
+}
+
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90em;
+  height: 56em;
+  font-size: min(100cqw / 78, 100cqh / 56);
+  transform: translate(-50%, -50%);
+}
+
+/* Wider than any frame, so its ends never show. */
+.rope {
+  position: absolute;
+  top: 3em;
+  left: -55em;
+  width: 200em;
+  height: 5em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink-static);
+  stroke-width: max(1.5px, 0.35em);
+}
+
+.print {
+  position: absolute;
+  top: 7em;
+  left: 50%;
+  width: calc(var(--w) * 1em);
+  margin-left: calc(var(--w) * -0.5em);
+  transform: rotate(-1.6deg);
+  transform-origin: 50% 0;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print {
+    animation: none;
+  }
+}
+
+.peg {
+  position: absolute;
+  z-index: 1;
+  top: -2.6em;
+  left: 4.5%;
+  width: 2em;
+  height: 6.4em;
+  border-radius: 0.5em;
+  background: var(--color-peg);
+  box-shadow:
+    inset -0.55em 0 0 var(--color-peg-shade),
+    0.3em 0.5em 0.6em color-mix(in srgb, var(--color-ink-static) 30%, transparent);
+}
+
+.peg + .peg {
+  right: 4.5%;
+  left: auto;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: var(--color-print);
+  box-shadow:
+    0.6em 1em 1.4em color-mix(in srgb, var(--color-ink-static) 26%, transparent),
+    2.4em 4em 6em color-mix(in srgb, var(--color-ink-static) 28%, transparent);
+}
+
+.dark {
+  background: var(--color-ink-static);
+  color: var(--color-paper-static);
+}
+
+.sheet small {
+  font-family: var(--font-mono);
+  font-size: 1.7em;
+  letter-spacing: var(--tracking-chip);
+  text-transform: uppercase;
+}
+
+/* Duolingo */
+
+.score {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2em;
+}
+
+.score b {
+  font-size: 23em;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+}
+
+.score small {
+  margin-top: 1.4em;
+}
+
+.bubble {
+  position: absolute;
+  bottom: 5em;
+  left: 4em;
+  padding: 0.35em 0.75em;
+  border-radius: 0.9em 0.9em 0.9em 0;
+  background: var(--color-orange);
+  font-size: 3em;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: translateY(1.6em) rotate(-7deg);
+}
+
+.bubble + .bubble {
+  top: 2em;
+  right: 1em;
+  bottom: auto;
+  left: auto;
+  border-radius: 0.9em 0.9em 0;
+  background: var(--color-lime);
+  transform: rotate(6deg);
+}
+
+/* Pull Shark */
+
+.merges {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5em 6.5em 3em;
+}
+
+.merges svg {
+  width: 100%;
+  fill: var(--color-lime);
+}
+
+.merges circle:last-child {
+  fill: var(--color-orange);
+}
+
+.merges p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.merges b {
+  font-size: 7em;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
