@@ -84,7 +84,7 @@ Each section commits to one named grid and shows it in its eyebrow, e.g.
 |---|---|---|---|
 | 01 | The Line | Spatial / 3D | CSS 3D clothesline |
 | 02 | Now | Modular | 12 cols, `grid-auto-rows: 88px`, gap 16 |
-| 03 | Work | Hierarchical | 12 cols: 1 primary (cols 1–7, 2 rows) + 2 secondary (cols 8–12) |
+| 03 | Work | Hierarchical | 12 cols: 1 primary (cols 1–7, 2 rows) + 2 secondary (cols 8–12) + 3 tertiary (4 cols each) |
 | 04 | About | Baseline + Column | 8pt baseline, 12 cols, statement cols 1–9, notes cols 10–12 |
 | 05 | Stack | Radial | 3 rings (22% / 35% / 48%) + 30° spokes |
 | 06 | Cabinet | Diagonal | items along a 30° axis |

@@ -18,7 +18,7 @@ const NEXT_KEYS = ["ArrowRight", "ArrowDown"];
 const PREV_KEYS = ["ArrowLeft", "ArrowUp"];
 
 /**
- * 01 — The Line. Eight prints on a clothesline running away from the viewer.
+ * 01 — The Line. Prints on a clothesline running away from the viewer.
  * Scrolling walks the camera along it. See hooks/use-line-scene.ts for the
  * motion and line.module.css for the scene / stack layouts.
  */

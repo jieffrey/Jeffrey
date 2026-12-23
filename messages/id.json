@@ -56,7 +56,7 @@
     "keyboardHint": "Saat sebuah foto terfokus, gunakan tombol panah untuk berpindah antar foto.",
     "name": "Jeffrey",
     "tagline": "developer yang selalu penasaran",
-    "intro": "Karya web dan mobile, dari API sampai piksel terakhir. Delapan hal di satu tali. Scroll untuk menyusurinya, klik foto mana pun untuk masuk.",
+    "intro": "Karya web dan mobile, dari API sampai piksel terakhir, semuanya di satu tali. Scroll untuk menyusurinya, klik foto mana pun untuk masuk.",
     "marquee": "Jeffrey · Web & Mobile · Jeffreystudios · ",
     "keepScrolling": "Terus scroll",
     "print": {
@@ -68,9 +68,17 @@
       "admit": "Tiket\nMasuk",
       "seat": "Baris F\nKursi 12",
       "nowLabel": "// Kini",
-      "track": "[Lagu] · [Artis]",
+      "track": "Sedang diputar",
       "contactLead": "Ayo bikin",
-      "contactAccent": "sesuatu."
+      "contactAccent": "sesuatu.",
+      "bins": {
+        "organic": "Organik",
+        "paper": "Kertas",
+        "plastic": "Plastik"
+      },
+      "clockIn": "Absen masuk",
+      "onTime": "Tepat waktu",
+      "scanToBorrow": "Scan untuk\npinjam"
     }
   },
   "now": {
@@ -124,18 +132,20 @@
   },
   "work": {
     "nav": "Karya",
-    "grid": "Grid hierarkis · 12 kolom · 1 utama + 2 sekunder",
+    "grid": "Grid hierarkis · 12 kolom · 1 utama + 2 sekunder + 3 tersier",
     "title": "<em>Karya</em> pilihan",
     "ghost": "Karya pilihan · Karya pilihan ·",
     "rank": {
       "featured": "Unggulan",
       "project": "Proyek",
-      "client": "Proyek klien"
+      "client": "Proyek klien",
+      "internship": "Magang"
     },
     "open": "Buka studi kasus {title}",
     "overlay": {
       "primary": "Utama · 7 kolom × 2 baris",
-      "secondary": "Sekunder · 5 kolom"
+      "secondary": "Sekunder · 5 kolom",
+      "tertiary": "Tersier · 4 kolom"
     }
   },
   "about": {
@@ -146,15 +156,19 @@
     "notes": {
       "now": {
         "label": "Kini",
-        "text": "Sedang membangun LaporAja, sistem pengaduan berbasis lokasi, sebagai tugas akhir."
+        "text": "Sedang membangun Wavy, platform tiket konser, untuk Uji Kompetensi Keahlian (UKK)."
       },
       "back": {
         "label": "Back",
-        "text": "Hono, Bun, PostgreSQL, raw SQL di Neon."
+        "text": "Bun, Hono, Express, FastAPI, raw SQL di PostgreSQL."
       },
       "front": {
         "label": "Front",
         "text": "Next.js, React Native, Expo, Tailwind, Motion."
+      },
+      "school": {
+        "label": "Sekolah",
+        "text": "Siswa Rekayasa Perangkat Lunak di SMK Taruna Bhakti, Depok, sekarang sedang PKL."
       }
     }
   },
@@ -211,19 +225,21 @@
     "statuses": {
       "active": "Sedang dikerjakan",
       "shipped": "Sudah rilis",
-      "archived": "Diarsipkan"
+      "completed": "Selesai"
     },
     "problem": "Masalahnya",
     "built": "Yang saya bangun",
     "screenshots": "Tangkapan layar",
-    "screenshotsEmpty": "Tangkapan layar menyusul.",
-    "screenshotAlt": "Tangkapan layar {title} ke-{number}",
     "links": "Tautan",
-    "live": "Situs live",
-    "github": "Kode di GitHub",
-    "linksEmpty": "Tautan akan segera ditambahkan.",
     "next": "Proyek berikutnya",
-    "metaTitle": "{title} — studi kasus"
+    "metaTitle": "{title} — studi kasus",
+    "highlights": "Sorotan",
+    "screenshotsNote": "Orang, angka, dan event di tangkapan layar adalah data contoh.",
+    "linkKinds": {
+      "live": "Situs live",
+      "github": "Kode di GitHub",
+      "apk": "APK Android"
+    }
   },
   "achievementDetail": {
     "back": "Lemari",
@@ -232,10 +248,8 @@
     "date": "Tanggal",
     "credential": "Kredensial",
     "credentialLink": "Lihat kredensial",
-    "about": "Tentang pencapaian ini",
-    "built": "Yang saya bangun",
+    "built": "Yang saya lakukan",
     "proof": "Foto atau sertifikat",
-    "proofEmpty": "Foto atau sertifikatnya akan ditaruh di sini.",
     "proofAlt": "{title}: foto atau sertifikat",
     "next": "Berikutnya di lemari",
     "metaTitle": "{title} — pencapaian"

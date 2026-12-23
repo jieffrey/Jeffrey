@@ -5,8 +5,9 @@ import { hasLocale, type Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localize } from "@/lib/data/localized";
-import { PROJECTS, getProject } from "@/lib/data/projects";
+import { PROJECTS, getProject, type ProjectScreenshot } from "@/lib/data/projects";
 import DetailShell, { DetailBlock, DetailMeta } from "@/common/components/detail/DetailShell";
+import { cn } from "@/lib/utils";
 import CoverFace from "@/modules/line/components/CoverFace";
 
 interface PageProps {
@@ -49,10 +50,8 @@ export default async function WorkDetailPage({ params }: PageProps) {
   const l = <T,>(value: Record<Locale, T>) => localize(value, locale);
 
   const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
-  const links = [
-    { href: project.links.live, label: t("live") },
-    { href: project.links.github, label: t("github") },
-  ].filter((link): link is { href: string; label: string } => Boolean(link.href));
+  const web = project.screenshots.filter((shot) => shot.width >= shot.height);
+  const phone = project.screenshots.filter((shot) => shot.width < shot.height);
 
   return (
     <DetailShell
@@ -92,47 +91,88 @@ export default async function WorkDetailPage({ params }: PageProps) {
       <DetailBlock title={t("built")}>
         <p>{l(project.built)}</p>
       </DetailBlock>
-      <DetailBlock title={t("screenshots")}>
-        {project.screenshots.length ? (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {project.screenshots.map((src, i) => (
-              <li key={src} className="overflow-hidden rounded-2xl border border-hair">
-                <Image
-                  src={src}
-                  alt={t("screenshotAlt", { title: project.title, number: i + 1 })}
-                  width={1200}
-                  height={750}
-                  className="h-auto w-full"
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="rounded-2xl border border-dashed border-ink/30 px-6 py-12 text-center font-mono text-xs tracking-chip text-muted uppercase">
-            {t("screenshotsEmpty")}
-          </p>
-        )}
+      <DetailBlock title={t("highlights")}>
+        <ul className="flex flex-col gap-4">
+          {l(project.highlights).map((highlight) => (
+            <li key={highlight} className="border-t border-hair pt-4">
+              {highlight}
+            </li>
+          ))}
+        </ul>
       </DetailBlock>
-      <DetailBlock title={t("links")}>
-        {links.length ? (
+      {project.screenshots.length > 0 && (
+        <DetailBlock title={t("screenshots")} wide>
+          <div className="flex flex-col gap-4">
+            {web.length > 0 && (
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {web.map((shot, i) => (
+                  <Screenshot
+                    key={shot.src}
+                    shot={shot}
+                    alt={l(shot.alt)}
+                    // An odd one out leads the grid at full width.
+                    className={web.length % 2 && i === 0 ? "sm:col-span-2" : undefined}
+                  />
+                ))}
+              </ul>
+            )}
+            {phone.length > 0 && (
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {phone.map((shot) => (
+                  <Screenshot key={shot.src} shot={shot} alt={l(shot.alt)} />
+                ))}
+              </ul>
+            )}
+            <p className="font-mono text-xs tracking-chip text-muted">
+              {t("screenshotsNote")}
+            </p>
+          </div>
+        </DetailBlock>
+      )}
+      {project.links.length > 0 && (
+        <DetailBlock title={t("links")}>
           <ul className="flex flex-wrap gap-3">
-            {links.map((link) => (
+            {project.links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-[52px] items-center rounded-full bg-ink px-6 font-semibold text-paper"
+                  className="inline-flex h-[52px] items-center rounded-full bg-ink px-6 text-base font-semibold text-paper"
                 >
-                  {link.label}
+                  {t(`linkKinds.${link.kind}`)}
+                  {link.name && ` · ${link.name}`}
                 </a>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="text-muted">{t("linksEmpty")}</p>
-        )}
-      </DetailBlock>
+        </DetailBlock>
+      )}
     </DetailShell>
+  );
+}
+
+function Screenshot({
+  shot,
+  alt,
+  className,
+}: {
+  shot: ProjectScreenshot;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <li className={cn("overflow-hidden rounded-2xl border border-hair", className)}>
+      <a href={shot.src} target="_blank" rel="noreferrer" className="block">
+        <Image
+          src={shot.src}
+          alt={alt}
+          width={shot.width}
+          height={shot.height}
+          sizes="(min-width: 961px) 840px, 100vw"
+          className="h-auto w-full"
+        />
+      </a>
+    </li>
   );
 }
