@@ -3,6 +3,7 @@ export const SECTION_IDS = [
   "now",
   "work",
   "about",
+  "experience",
   "stack",
   "cabinet",
   "contact",

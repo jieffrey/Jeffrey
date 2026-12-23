@@ -64,6 +64,23 @@ export const ACHIEVEMENTS: Achievement[] = [
     credentialUrl: "https://www.dicoding.com/certificates/07Z67OMKMPQR",
   },
   {
+    slug: "duolingo-english",
+    kind: "medal",
+    title: { en: "English, Duolingo 129", id: "Bahasa Inggris, Duolingo 129" },
+    issuer: { en: "Duolingo", id: "Duolingo" },
+    date: { en: "Jun 2026", id: "Jun 2026" },
+    about: {
+      en: "My Duolingo Score for English, synced to my LinkedIn profile in June 2026.",
+      id: "Duolingo Score saya untuk bahasa Inggris, tersinkron ke profil LinkedIn saya pada Juni 2026.",
+    },
+    built: {
+      en: "The score comes from Duolingo's English course. On LinkedIn I list my English as professional working proficiency.",
+      id: "Skornya dari kursus bahasa Inggris di Duolingo. Di LinkedIn, bahasa Inggris saya tercatat di tingkat profesional.",
+    },
+    image: null,
+    credentialUrl: null,
+  },
+  {
     slug: "github-pull-shark",
     kind: "award",
     title: { en: "Pull Shark ×3", id: "Pull Shark ×3" },
@@ -79,23 +96,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     },
     image: null,
     credentialUrl: "https://github.com/jieffrey?achievement=pull-shark&tab=achievements",
-  },
-  {
-    slug: "internship",
-    kind: "milestone",
-    title: { en: "Software Internship", id: "PKL Software" },
-    issuer: { en: "SMK Taruna Bhakti internship", id: "PKL SMK Taruna Bhakti" },
-    date: { en: "2026, ongoing", id: "2026, masih berjalan" },
-    about: {
-      en: "My vocational school internship (PKL), working as a developer in a company team.",
-      id: "Praktik Kerja Lapangan (PKL) dari sekolah, sebagai developer di tim perusahaan.",
-    },
-    built: {
-      en: "Absensi, the company's attendance system, with shifts, leave, overtime and reimbursement. I work through revision rounds with my supervisor there.",
-      id: "Absensi, sistem kehadiran perusahaan, dengan shift, izin, lembur, dan reimbursement. Di sana saya mengerjakan revisi demi revisi bersama pembimbing.",
-    },
-    image: null,
-    credentialUrl: null,
   },
 ];
 
