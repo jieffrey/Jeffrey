@@ -130,6 +130,29 @@
   text-transform: uppercase;
 }
 
+/* Waiting for its photo */
+
+.pending {
+  position: absolute;
+  inset: 5.5em 3em 3em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6em;
+  border: max(1.5px, 0.3em) dashed color-mix(in srgb, var(--color-ink-static) 40%, transparent);
+  border-radius: 1.4em;
+}
+
+.pending b {
+  font-size: 13em;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 0.018em var(--color-ink-static);
+}
+
 /* Duolingo */
 
 .score {

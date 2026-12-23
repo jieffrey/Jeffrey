@@ -61,12 +61,24 @@ export default function AchievementPrint({
               />
             ) : art === "duolingo" ? (
               <DuolingoArt />
-            ) : (
+            ) : art === "pull-shark" ? (
               <PullSharkArt />
+            ) : (
+              <PendingArt />
             )}
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function PendingArt() {
+  const t = useTranslations("achievementArt");
+  return (
+    <div className={s.pending}>
+      <b>UKK</b>
+      <small>{t("pending")}</small>
     </div>
   );
 }
