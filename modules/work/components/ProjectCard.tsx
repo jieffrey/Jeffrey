@@ -9,12 +9,13 @@ import { motionOn } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import ProjectMockup from "./ProjectMockup";
 
-export type ProjectRank = "primary" | "secondary" | "tertiary";
+export type ProjectRank = "primary" | "secondary" | "tertiary" | "wide";
 
 const SPAN: Record<ProjectRank, string> = {
   primary: "min-[961px]:col-span-7 min-[961px]:row-span-2",
   secondary: "min-[961px]:col-span-5 min-[961px]:col-start-8",
   tertiary: "min-[961px]:col-span-4 min-[961px]:mt-10",
+  wide: "min-[961px]:col-span-6 min-[961px]:mt-10",
 };
 
 /** Width of the art: vw on small screens, px in the grid. */
@@ -22,6 +23,7 @@ const FRAME: Record<ProjectRank, { mobile: number; desktop: number }> = {
   primary: { mobile: 100, desktop: 760 },
   secondary: { mobile: 100, desktop: 540 },
   tertiary: { mobile: 100, desktop: 430 },
+  wide: { mobile: 100, desktop: 620 },
 };
 
 interface ProjectCardProps {
@@ -29,7 +31,8 @@ interface ProjectCardProps {
   index: number;
   /**
    * Place in the hierarchy: primary (7 columns × 2 rows, 720px art),
-   * secondary (5 columns) or tertiary (4 columns, row of three).
+   * secondary (5 columns) or tertiary (4 columns, row of three) or
+   * wide (6 columns, row of two).
    */
   rank: ProjectRank;
 }
@@ -43,7 +46,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, index, rank }: ProjectCardProps) {
   const primary = rank === "primary";
   // Cards of one row reveal one after the other.
-  const order = rank === "tertiary" ? index % 3 : index;
+  const order = rank === "tertiary" ? index % 3 : rank === "wide" ? index % 2 : index;
   const t = useTranslations("work");
   const locale = useLocale();
   const format = useFormatter();
@@ -157,7 +160,8 @@ export default function ProjectCard({ project, index, rank }: ProjectCardProps) 
         className={cn(
           "relative overflow-hidden rounded-3xl transition-shadow duration-300 will-change-transform [transform-style:preserve-3d] group-hover:shadow-[0_30px_60px_-30px] group-hover:shadow-ink-static/50",
           primary ? "h-[340px] min-[721px]:h-[480px] min-[961px]:h-[720px]"
-            : "h-[260px] min-[721px]:h-[400px] min-[961px]:h-[280px]",
+            : "h-[260px] min-[721px]:h-[400px]",
+          (rank === "secondary" || rank === "tertiary") && "min-[961px]:h-[280px]",
         )}
       >
         <ProjectMockup face={project.face} frameWidth={FRAME[rank]} />

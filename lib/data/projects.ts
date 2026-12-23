@@ -1,7 +1,10 @@
 import type { Localized } from "./localized";
 
-/** Illustrated face used for a project on The Line and in Work. */
-export type ProjectFace = "wavy" | "swms" | "mst" | "lapor" | "absensi" | "library";
+/** Projects with an illustrated print on The Line. */
+export type LineProjectFace = "wavy" | "swms" | "mst" | "lapor" | "absensi" | "library";
+
+/** Mockup scene used for a project in Work and on its case-study page. */
+export type ProjectFace = LineProjectFace | "vidly" | "essence";
 
 /** "completed": finished, but not running anywhere public. */
 export type ProjectStatus = "active" | "shipped" | "completed";
@@ -71,7 +74,7 @@ const phone = (
 
 /**
  * Projects in display order: the first is the primary card in Work, the next
- * two are secondary, the rest go in the row of three. The old sample projects
+ * two are secondary, then a row of three and a row of two. The old sample projects
  * stay in ./projects-archive.ts and are not shown.
  */
 export const PROJECTS: Project[] = [
@@ -656,6 +659,162 @@ export const PROJECTS: Project[] = [
       ),
     ],
     links: [{ kind: "github", href: "https://github.com/jieffrey/TbSmartLibrary" }],
+  },
+  {
+    slug: "vidly",
+    title: "Vidly",
+    shortTitle: "Vidly",
+    face: "vidly",
+    type: "project",
+    kind: {
+      en: "Social media video downloader",
+      id: "Pengunduh video media sosial",
+    },
+    summary: {
+      en: "Paste a link from TikTok, YouTube, Instagram, Facebook or X, preview the video, and download it.",
+      id: "Tempel link dari TikTok, YouTube, Instagram, Facebook, atau X, lihat pratinjaunya, lalu unduh.",
+    },
+    status: "completed",
+    tags: ["Next.js", "TypeScript", "NextAuth", "Tailwind", "Motion", "Docker"],
+    role: {
+      en: "Frontend, in a team of two",
+      id: "Frontend, tim dua orang",
+    },
+    year: "2026",
+    problem: {
+      en: "Every platform seems to need its own downloader site. People want one box that takes any link and remembers what they saved.",
+      id: "Setiap platform seolah butuh situs pengunduhnya sendiri. Orang maunya satu kotak yang menerima link apa pun dan mengingat apa yang sudah disimpan.",
+    },
+    built: {
+      en: "A Next.js web app on top of a separate download API. I worked on the landing page, the email code screen and the profile with its download history. My teammate led the project and connected the API.",
+      id: "Aplikasi web Next.js di atas API pengunduh yang terpisah. Saya mengerjakan landing page, layar kode email, dan profil beserta riwayat unduhannya. Rekan saya memimpin proyek dan menyambungkan API-nya.",
+    },
+    highlights: {
+      en: [
+        "One input for five platforms; the app works out which one the link belongs to.",
+        "Accounts are confirmed with a six-digit code sent by email.",
+        "The free plan gets 20 downloads a day, the paid one has no limit.",
+        "A profile with the download history and the platform used most.",
+      ],
+      id: [
+        "Satu input untuk lima platform; aplikasinya mengenali sendiri asal link-nya.",
+        "Akun dikonfirmasi dengan kode enam digit yang dikirim lewat email.",
+        "Paket gratis dapat 20 unduhan per hari, yang berbayar tanpa batas.",
+        "Profil dengan riwayat unduhan dan platform yang paling sering dipakai.",
+      ],
+    },
+    screenshots: [
+      web(
+        "vidly/landing",
+        "Vidly landing page with the link input",
+        "Halaman depan Vidly dengan input link",
+      ),
+      web(
+        "vidly/profile",
+        "Profile with the download history",
+        "Profil dengan riwayat unduhan",
+      ),
+      phone(
+        "vidly/mobile-landing",
+        780,
+        1688,
+        "Landing page on a phone",
+        "Halaman depan di ponsel",
+      ),
+      phone(
+        "vidly/mobile-code",
+        780,
+        1688,
+        "Email code screen",
+        "Layar kode email",
+      ),
+    ],
+    links: [
+      { kind: "github", href: "https://github.com/afganirw07/Social-Media-Downloader" },
+    ],
+  },
+  {
+    slug: "jieffrey-essence",
+    title: "Jieffrey Essence",
+    shortTitle: "Essence",
+    face: "essence",
+    type: "project",
+    kind: {
+      en: "Perfume store",
+      id: "Toko parfum",
+    },
+    summary: {
+      en: "An online perfume store from the flash sale to the checkout, with a cart, a wishlist and order history.",
+      id: "Toko parfum online dari flash sale sampai checkout, dengan keranjang, wishlist, dan riwayat pesanan.",
+    },
+    status: "completed",
+    tags: ["React", "Vite", "Tailwind", "DaisyUI", "Framer Motion"],
+    role: {
+      en: "Frontend developer, solo",
+      id: "Frontend developer, dikerjakan sendiri",
+    },
+    year: "2026",
+    problem: {
+      en: "I wanted to practice a whole shopping flow, not just a product page: what happens between seeing a perfume and having an order.",
+      id: "Saya ingin melatih alur belanja yang utuh, bukan cuma halaman produk: apa yang terjadi dari melihat parfum sampai jadi pesanan.",
+    },
+    built: {
+      en: "A React single-page app. Products come from the public DummyJSON API; the cart, wishlist and orders are kept in the browser, so there is no backend and no real payment.",
+      id: "Aplikasi satu halaman dengan React. Produknya dari API publik DummyJSON; keranjang, wishlist, dan pesanan disimpan di browser, jadi tidak ada backend maupun pembayaran sungguhan.",
+    },
+    highlights: {
+      en: [
+        "A flash sale with a countdown to midnight.",
+        "Cart with quantities, and a checkout with address, courier and payment method.",
+        "Wishlist and past orders on the profile page.",
+        "Visitors can browse, but need to sign in before they add anything.",
+      ],
+      id: [
+        "Flash sale dengan hitung mundur sampai tengah malam.",
+        "Keranjang dengan jumlah barang, dan checkout dengan alamat, kurir, serta metode pembayaran.",
+        "Wishlist dan pesanan sebelumnya di halaman profil.",
+        "Pengunjung bisa melihat-lihat, tapi harus masuk dulu sebelum menambahkan barang.",
+      ],
+    },
+    screenshots: [
+      web(
+        "jieffrey-essence/landing",
+        "Landing page with a promo banner",
+        "Halaman depan dengan banner promo",
+      ),
+      web(
+        "jieffrey-essence/flash-sale",
+        "Flash sale with a countdown and five perfumes",
+        "Flash sale dengan hitung mundur dan lima parfum",
+      ),
+      web(
+        "jieffrey-essence/cart",
+        "Shopping cart",
+        "Keranjang belanja",
+      ),
+      phone(
+        "jieffrey-essence/mobile-landing",
+        780,
+        1688,
+        "Landing page on a phone",
+        "Halaman depan di ponsel",
+      ),
+      phone(
+        "jieffrey-essence/mobile-flash-sale",
+        780,
+        1688,
+        "Flash sale on a phone",
+        "Flash sale di ponsel",
+      ),
+      phone(
+        "jieffrey-essence/mobile-product",
+        780,
+        1688,
+        "Product page on a phone",
+        "Halaman produk di ponsel",
+      ),
+    ],
+    links: [{ kind: "github", href: "https://github.com/jieffrey/e-commerce-fragrance" }],
   },
 ];
 

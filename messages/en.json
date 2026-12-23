@@ -131,7 +131,7 @@
   },
   "work": {
     "nav": "Work",
-    "grid": "Hierarchical grid · 12 cols · 1 primary + 2 secondary + 3 tertiary",
+    "grid": "Hierarchical grid · 12 cols · 1 primary + 2 secondary + 3 tertiary + 2 wide",
     "title": "Selected <em>work</em>",
     "ghost": "Selected work · Selected work ·",
     "rank": {
@@ -144,7 +144,8 @@
     "overlay": {
       "primary": "Primary · 7 col × 2 row",
       "secondary": "Secondary · 5 col",
-      "tertiary": "Tertiary · 4 col"
+      "tertiary": "Tertiary · 4 col",
+      "wide": "Wide · 6 col"
     }
   },
   "about": {
