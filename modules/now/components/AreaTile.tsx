@@ -1,6 +1,6 @@
 "use client";
 import { useMemo } from "react";
-import { curveNatural } from "d3-shape";
+import { curveMonotoneX } from "d3-shape";
 import { useFormatter, useTranslations } from "next-intl";
 import { Area } from "@/components/charts/area";
 import { AreaChart } from "@/components/charts/area-chart";
@@ -11,12 +11,12 @@ import CountUp from "./CountUp";
 import Tile, { Badge, TileBig, TileLabel } from "./Tile";
 
 interface AreaTileProps {
-  weekly: GithubData["weeklyCommits"];
+  weekly: GithubData["weekly"];
   delta: number;
   active: boolean;
 }
 
-/** Commits per week (bklit Area chart with crosshair, dot and tooltip). */
+/** Contributions per week (bklit Area chart with crosshair, dot and tooltip). */
 export default function AreaTile({ weekly, delta, active }: AreaTileProps) {
   const t = useTranslations("now.area");
   const format = useFormatter();
@@ -25,12 +25,12 @@ export default function AreaTile({ weekly, delta, active }: AreaTileProps) {
     () =>
       weekly.map((week) => ({
         date: new Date(`${week.weekStart}T00:00:00`),
-        commits: week.commits,
+        count: week.count,
       })),
     [weekly],
   );
   const average = Math.round(
-    weekly.reduce((sum, week) => sum + week.commits, 0) / Math.max(1, weekly.length),
+    weekly.reduce((sum, week) => sum + week.count, 0) / Math.max(1, weekly.length),
   );
 
   return (
@@ -66,8 +66,8 @@ export default function AreaTile({ weekly, delta, active }: AreaTileProps) {
         >
           <Grid horizontal numTicksRows={4} strokeDasharray="2 6" />
           <Area
-            dataKey="commits"
-            curve={curveNatural}
+            dataKey="count"
+            curve={curveMonotoneX}
             stroke="var(--color-violet)"
             fill="var(--color-violet)"
             strokeWidth={2.5}
@@ -81,8 +81,8 @@ export default function AreaTile({ weekly, delta, active }: AreaTileProps) {
                 <span className="mb-0.5 block font-mono text-[11px] text-dim">
                   {t("week", { current: index + 1, total: weekly.length })}
                 </span>
-                {t.rich("commits", {
-                  count: Number(point.commits),
+                {t.rich("count", {
+                  count: Number(point.count),
                   b: (chunks) => <b>{chunks}</b>,
                 })}
               </div>
