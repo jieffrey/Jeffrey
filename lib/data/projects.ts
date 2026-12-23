@@ -42,6 +42,8 @@ export interface Project {
   year: string;
   problem: Localized;
   built: Localized;
+  /** How someone moves through the product, step by step. */
+  steps?: Localized<{ title: string; text: string }[]>;
   highlights: Localized<string[]>;
   screenshots: ProjectScreenshot[];
   links: ProjectLink[];
@@ -167,8 +169,8 @@ export const PROJECTS: Project[] = [
     },
     year: "2026",
     problem: {
-      en: "Waste reports usually arrive unsorted and without a location, and the person who sent one never hears back. The brief was to fix that with a web panel, a mobile app and an image classifier, in five days.",
-      id: "Laporan sampah biasanya masuk tanpa dipilah dan tanpa lokasi, dan pelapornya tidak pernah mendapat kabar. Tugasnya: menyelesaikan itu dengan panel web, aplikasi mobile, dan pengklasifikasi gambar, dalam lima hari.",
+      en: "Waste reports usually arrive unsorted and without a location, and the person who sent one never hears back. The brief, a take-home test from Bilcode, was to fix that with a web panel, a mobile app and an image classifier, in five days.",
+      id: "Laporan sampah biasanya masuk tanpa dipilah dan tanpa lokasi, dan pelapornya tidak pernah mendapat kabar. Tugasnya, yang datang dari tes masuk Bilcode, adalah menyelesaikan itu dengan panel web, aplikasi mobile, dan pengklasifikasi gambar, dalam lima hari.",
     },
     built: {
       en: "An Android app where residents send a photo with its GPS location, an Express API, a FastAPI service that classifies the photo, and a web panel where admins check the category and move each report from pending to completed.",
@@ -262,6 +264,52 @@ export const PROJECTS: Project[] = [
       en: "An Expo app that covers the whole hike, from registration and checklist to live tracking, checkpoints and SOS. A Next.js dashboard shows every hiker in real time, and a Hono API stores trails and danger zones in PostGIS.",
       id: "Aplikasi Expo yang mencakup seluruh pendakian, dari registrasi dan checklist sampai pelacakan langsung, checkpoint, dan SOS. Dashboard Next.js menampilkan semua pendaki secara real time, dan API Hono menyimpan jalur serta zona bahaya di PostGIS.",
     },
+    steps: {
+      en: [
+        {
+          title: "Register",
+          text: "Pick a mountain, a trail and a date, then fill in the hiking permit. Friends join the group with a code.",
+        },
+        {
+          title: "Prepare",
+          text: "Go through the checklist before the hike can start.",
+        },
+        {
+          title: "Hike",
+          text: "The phone tracks the route and checks in at each post when the hiker gets close.",
+        },
+        {
+          title: "Ask for help",
+          text: "SOS sets off the siren and flashlight even offline. Plain messages go to the basecamp separately.",
+        },
+        {
+          title: "Finish",
+          text: "The session closes, and the whole route can be replayed from the history.",
+        },
+      ],
+      id: [
+        {
+          title: "Daftar",
+          text: "Pilih gunung, jalur, dan tanggal, lalu isi SIMAKSI. Teman bergabung ke rombongan pakai kode.",
+        },
+        {
+          title: "Persiapan",
+          text: "Selesaikan checklist sebelum pendakian bisa dimulai.",
+        },
+        {
+          title: "Mendaki",
+          text: "HP melacak rute dan otomatis check-in di setiap pos saat pendaki mendekat.",
+        },
+        {
+          title: "Minta bantuan",
+          text: "SOS menyalakan sirene dan senter meski offline. Pesan biasa ke basecamp lewat jalur terpisah.",
+        },
+        {
+          title: "Selesai",
+          text: "Sesi ditutup, dan seluruh rute bisa diputar ulang dari riwayat.",
+        },
+      ],
+    },
     highlights: {
       en: [
         "GPS points, checkpoints and alerts queue on the phone without signal and sync when it returns.",
@@ -278,6 +326,9 @@ export const PROJECTS: Project[] = [
         "Catatan medis dienkripsi dan hanya bisa dibuka saat keadaan darurat.",
       ],
     },
+    // Photos go in public/images/projects/mountain-safety-tracker/ as .webp, then here:
+    // web("mountain-safety-tracker/dashboard", "alt in English", "alt Indonesia") for 1440 × 900,
+    // phone("mountain-safety-tracker/tracking", width, height, "…", "…") for phone screens.
     screenshots: [],
     links: [],
   },
@@ -371,6 +422,52 @@ export const PROJECTS: Project[] = [
       en: "A web app for employees, supervisors, HR admins and superadmins, built during my internship (PKL). The backend is Express and TypeScript with raw SQL, and scheduled jobs handle reminders and absences. The code belongs to the company, so it isn't public.",
       id: "Aplikasi web untuk karyawan, atasan, admin HRD, dan superadmin, dibuat selama PKL. Backend-nya Express dan TypeScript dengan raw SQL, dan job terjadwal mengurus pengingat serta ketidakhadiran. Kodenya milik perusahaan, jadi tidak dipublikasikan.",
     },
+    steps: {
+      en: [
+        {
+          title: "Clock in",
+          text: "The employee takes a photo. The system matches the face and checks the distance to the office.",
+        },
+        {
+          title: "Get a status",
+          text: "On time or late, based on the shift and the company's tolerance. Anyone who never clocks in is marked absent.",
+        },
+        {
+          title: "Send requests",
+          text: "Leave, overtime and reimbursement go to the supervisor, who approves them or rejects them with a reason.",
+        },
+        {
+          title: "Follow up",
+          text: "Three days of absence raise an alert, and warning letters are handled in the same app.",
+        },
+        {
+          title: "Recap",
+          text: "HR gets the monthly attendance recap and overtime per employee.",
+        },
+      ],
+      id: [
+        {
+          title: "Absen masuk",
+          text: "Karyawan mengambil foto. Sistem mencocokkan wajah dan mengecek jarak ke kantor.",
+        },
+        {
+          title: "Dapat status",
+          text: "Tepat waktu atau telat, sesuai shift dan toleransi perusahaan. Yang tidak absen otomatis tercatat alpha.",
+        },
+        {
+          title: "Ajukan izin",
+          text: "Izin, lembur, dan reimbursement masuk ke atasan, yang menyetujui atau menolak dengan alasan.",
+        },
+        {
+          title: "Tindak lanjut",
+          text: "Tiga hari tidak hadir memunculkan peringatan, dan surat peringatan diurus di aplikasi yang sama.",
+        },
+        {
+          title: "Rekap",
+          text: "HRD menerima rekap kehadiran bulanan dan lembur per karyawan.",
+        },
+      ],
+    },
     highlights: {
       en: [
         "Face verification at clock-in, compared with the employee's reference photo.",
@@ -385,6 +482,9 @@ export const PROJECTS: Project[] = [
         "Upah lembur dihitung per blok 30 menit, dengan rekap per karyawan.",
       ],
     },
+    // Photos go in public/images/projects/absensi/ as .webp, then here:
+    // web("absensi/dashboard", "alt in English", "alt Indonesia") for 1440 × 900,
+    // phone("absensi/clock-in", width, height, "…", "…") for phone screens.
     screenshots: [],
     links: [],
   },

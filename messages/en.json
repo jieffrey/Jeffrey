@@ -238,7 +238,8 @@
       "live": "Live site",
       "github": "Source on GitHub",
       "apk": "Android APK"
-    }
+    },
+    "steps": "How it works"
   },
   "achievementDetail": {
     "back": "The Cabinet",

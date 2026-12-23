@@ -238,7 +238,8 @@
       "live": "Situs live",
       "github": "Kode di GitHub",
       "apk": "APK Android"
-    }
+    },
+    "steps": "Alurnya"
   },
   "achievementDetail": {
     "back": "Lemari",
