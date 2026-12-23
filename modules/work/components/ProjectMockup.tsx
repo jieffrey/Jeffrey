@@ -20,11 +20,14 @@ interface Layer {
 }
 
 interface Device extends Layer {
-  kind: "browser" | "phone";
+  /** "card" is a dialog lifted out of the interface, without a device. */
+  kind: "browser" | "phone" | "card";
   /** File under public/images/projects, without the extension. */
   src: string;
   /** The screen already has a status bar without a camera cut-out. */
   plain?: boolean;
+  /** Width / height of the screen, where it isn't the usual one. */
+  ratio?: number;
 }
 
 interface Sticker extends Layer {
@@ -114,10 +117,10 @@ const SCENES: Record<ProjectFace, Scene> = {
   absensi: {
     className: s.absensi,
     layers: [
-      { kind: "browser", src: "absensi/dashboard", x: 21, y: 5, w: 68, tilt: [16, -22, 5], depth: 0.6 },
-      { kind: "phone", src: "absensi/mobile-home", x: 27, y: 17, w: 18.5, tilt: [8, -14, 5], depth: 1.3 },
-      { kind: "phone", src: "absensi/mobile-clock-in", x: 6, y: 7, w: 21.5, tilt: [8, 16, -6], depth: 2 },
-      { kind: "sticker", sticker: "clock", x: 68, y: 40, w: 15, tilt: [0, 0, 8], depth: 2.8 },
+      { kind: "browser", src: "absensi/leave-requests", x: 26, y: 3, w: 60, tilt: [14, -20, 5], depth: 0.6, ratio: 1900 / 927 },
+      { kind: "browser", src: "absensi/employee", x: 6, y: 20, w: 57, tilt: [12, 16, -4], depth: 1.4, ratio: 1900 / 927 },
+      { kind: "card", src: "absensi/location-card", x: 60, y: 22, w: 22, tilt: [8, -14, 5], depth: 2.2, ratio: 558 / 703 },
+      { kind: "sticker", sticker: "clock", x: 9, y: 5, w: 13, tilt: [0, 0, -8], depth: 2.8 },
     ],
   },
   library: {
@@ -169,7 +172,7 @@ export default function ProjectMockup({
               {layer.kind === "sticker" ? (
                 <StickerArt sticker={layer.sticker} />
               ) : (
-                <DeviceFrame kind={layer.kind} plain={layer.plain}>
+                <DeviceFrame kind={layer.kind} plain={layer.plain} ratio={layer.ratio}>
                   <Image
                     src={`/images/projects/${layer.src}.webp`}
                     alt=""
@@ -206,16 +209,26 @@ function place({ x, y, w, tilt = [0, 0, 0], depth = 0, square = [x, y, w] }: Lay
 function DeviceFrame({
   kind,
   plain,
+  ratio,
   children,
 }: {
   kind: Device["kind"];
   plain?: boolean;
+  ratio?: number;
   children: ReactNode;
 }) {
+  const screen = ratio ? { aspectRatio: ratio } : undefined;
+  if (kind === "card") {
+    return (
+      <div className={s.card} style={screen}>
+        {children}
+      </div>
+    );
+  }
   if (kind === "phone") {
     return (
       <div className={s.phone}>
-        <div className={s.phoneScreen}>
+        <div className={s.phoneScreen} style={screen}>
           {children}
           {!plain && <i className={s.island} />}
         </div>
@@ -230,7 +243,7 @@ function DeviceFrame({
         <i />
         <span />
       </div>
-      <div className={s.browserScreen}>{children}</div>
+      <div className={s.browserScreen} style={screen}>{children}</div>
     </div>
   );
 }
