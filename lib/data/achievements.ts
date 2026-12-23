@@ -21,6 +21,10 @@ export interface Achievement {
   built: Localized;
   /** Photo or certificate under public/, e.g. "/images/achievements/x.webp". */
   image: { src: string; width: number; height: number } | null;
+  /** Drawing to hang on the line instead, where there is no image. */
+  art?: "duolingo" | "pull-shark";
+  /** Color behind it. */
+  tone: "violet" | "blue" | "teal" | "yellow" | "lime" | "pink";
   credentialUrl: string | null;
 }
 
@@ -41,6 +45,7 @@ export const ACHIEVEMENTS: Achievement[] = [
       id: "Menyelesaikan semua modul dan lulus ujian akhir. Beberapa bulan kemudian saya melatih pengklasifikasi gambar pertama saya untuk SWMS.",
     },
     image: { src: "/images/achievements/dicoding-ai.webp", width: 698, height: 481 },
+    tone: "violet",
     credentialUrl: "https://www.dicoding.com/certificates/KEXLQO2NRPG2",
   },
   {
@@ -61,6 +66,7 @@ export const ACHIEVEMENTS: Achievement[] = [
       id: "Menyelesaikan semua modul dan lulus ujian akhir. Python saya pakai untuk melatih model dan membuat layanan FastAPI di SWMS.",
     },
     image: { src: "/images/achievements/dicoding-python.webp", width: 698, height: 481 },
+    tone: "blue",
     credentialUrl: "https://www.dicoding.com/certificates/07Z67OMKMPQR",
   },
   {
@@ -78,6 +84,8 @@ export const ACHIEVEMENTS: Achievement[] = [
       id: "Skornya dari kursus bahasa Inggris di Duolingo. Di LinkedIn, bahasa Inggris saya tercatat di tingkat profesional.",
     },
     image: null,
+    art: "duolingo",
+    tone: "teal",
     credentialUrl: null,
   },
   {
@@ -95,6 +103,8 @@ export const ACHIEVEMENTS: Achievement[] = [
       id: "Setiap fitur yang saya kerjakan punya branch dan pull request sendiri, termasuk di proyek pribadi. Yang pertama untuk situs ini, dan yang ke-128 masuk ke backend Wavy.",
     },
     image: null,
+    art: "pull-shark",
+    tone: "yellow",
     credentialUrl: "https://github.com/jieffrey?achievement=pull-shark&tab=achievements",
   },
 ];

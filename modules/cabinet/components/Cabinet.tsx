@@ -8,7 +8,7 @@ import { localize } from "@/lib/data/localized";
 import { motionOn } from "@/lib/motion";
 import GhostText from "@/common/components/section/GhostText";
 import SectionHeader from "@/common/components/section/SectionHeader";
-import AchievementObject from "./AchievementObject";
+import AchievementPrint from "./AchievementPrint";
 
 /** Vertical rise per horizontal step: tan(30°) × 0.55, as in the prototype. */
 const SLOPE = Math.tan((30 * Math.PI) / 180) * 0.55;
@@ -119,8 +119,9 @@ export default function Cabinet() {
                     style={{ "--i": i } as CSSProperties}
                   >
                     <div data-object>
-                      <AchievementObject
-                        kind={achievement.kind}
+                      <AchievementPrint
+                        achievement={achievement}
+                        sizes="240px"
                         className="h-[200px] rounded-3xl transition-transform duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1.3)] group-hover:scale-[1.04] group-hover:-rotate-[4deg]"
                       />
                     </div>

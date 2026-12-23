@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import { ACHIEVEMENTS, getAchievement } from "@/lib/data/achievements";
 import { localize } from "@/lib/data/localized";
 import DetailShell, { DetailBlock, DetailMeta } from "@/common/components/detail/DetailShell";
-import AchievementObject from "@/modules/cabinet/components/AchievementObject";
+import AchievementPrint from "@/modules/cabinet/components/AchievementPrint";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -57,7 +57,14 @@ export default async function AchievementDetailPage({ params }: PageProps) {
       eyebrow={[kind, localize(achievement.date, locale)]}
       title={title}
       lead={localize(achievement.about, locale)}
-      hero={<AchievementObject kind={achievement.kind} size={160} className="size-full" />}
+      hero={
+        <AchievementPrint
+          achievement={achievement}
+          sizes="(min-width: 961px) 700px, 80vw"
+          priority
+          className="size-full"
+        />
+      }
       meta={
         <>
           <DetailMeta label={t("achievementDetail.kind")}>{kind}</DetailMeta>
