@@ -11,26 +11,26 @@ import Tile, { TileLabel } from "./Tile";
 const MONDAY = Date.UTC(2024, 0, 1);
 
 interface WeekdayTileProps {
-  /** Commits per weekday, Monday first. */
-  commits: number[];
+  /** Contributions per weekday, Monday first. */
+  counts: number[];
   active: boolean;
 }
 
-/** Commits by weekday (bklit Bar chart). */
-export default function WeekdayTile({ commits, active }: WeekdayTileProps) {
+/** Contributions by weekday (bklit Bar chart). */
+export default function WeekdayTile({ counts, active }: WeekdayTileProps) {
   const t = useTranslations("now.weekday");
   const format = useFormatter();
 
   const data = useMemo(
     () =>
-      commits.map((count, i) => ({
+      counts.map((count, i) => ({
         day: format.dateTime(new Date(MONDAY + i * 86_400_000), {
           weekday: "short",
           timeZone: "UTC",
         }),
-        commits: count,
+        count,
       })),
-    [commits, format],
+    [counts, format],
   );
 
   return (
@@ -39,7 +39,7 @@ export default function WeekdayTile({ commits, active }: WeekdayTileProps) {
       <div
         role="img"
         aria-label={t("aria", {
-          list: data.map((d) => `${d.day} ${format.number(d.commits)}`).join(", "),
+          list: data.map((d) => `${d.day} ${format.number(d.count)}`).join(", "),
         })}
         className="relative min-h-0 flex-1"
       >
@@ -53,7 +53,7 @@ export default function WeekdayTile({ commits, active }: WeekdayTileProps) {
           margin={{ top: 4, right: 0, bottom: 30, left: 0 }}
           animationDuration={active ? 900 : 0}
         >
-          <Bar dataKey="commits" fill="var(--color-heat-1)" lineCap={6} />
+          <Bar dataKey="count" fill="var(--color-heat-1)" lineCap={6} />
           <BarXAxis showAllLabels />
           <ChartTooltip
             showCrosshair={false}
@@ -63,7 +63,7 @@ export default function WeekdayTile({ commits, active }: WeekdayTileProps) {
               {
                 color: "var(--color-violet-2)",
                 label: String(point.day),
-                value: t("commits", { count: Number(point.commits) }),
+                value: t("count", { count: Number(point.count) }),
               },
             ]}
           />

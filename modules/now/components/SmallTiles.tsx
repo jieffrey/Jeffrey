@@ -12,7 +12,7 @@ export function ProfileTile({ profile, active }: { profile: GithubProfile; activ
   const t = useTranslations("now.profile");
   const stats = [
     { key: "repos", value: profile.repos },
-    { key: "stars", value: profile.stars },
+    { key: "mergedPrs", value: profile.mergedPrs },
     { key: "followers", value: profile.followers },
   ] as const;
 

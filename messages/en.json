@@ -85,11 +85,10 @@
     "nav": "Now",
     "grid": "Modular grid · 12 cols × 88px modules",
     "title": "What I'm up to, <em>live.</em>",
-    "mock": "Mock data · wires to GitHub + Spotify API",
     "heat": {
       "label": "GitHub contributions",
       "period": "in the last year",
-      "streak": "streak {days, plural, one {# day} other {# days}}",
+      "streak": "longest streak {days, plural, one {# day} other {# days}}",
       "less": "Less",
       "more": "More",
       "tooltip": "{count, plural, =0 {No contributions} one {# contribution} other {# contributions}}",
@@ -97,19 +96,18 @@
     },
     "spotify": {
       "label": "Now playing",
-      "paused": "Paused",
       "nothing": "Nothing playing right now",
-      "play": "Play",
-      "pause": "Pause",
-      "progress": "Playback position"
+      "progress": "Playback position",
+      "last": "Last played",
+      "loading": "Asking Spotify…"
     },
     "area": {
-      "label": "Commits per week",
+      "label": "Contributions per week",
       "period": "avg · last {weeks} weeks",
       "delta": "{value} vs prev",
       "week": "Week {current} of {total}",
-      "commits": "{count, plural, one {<b>#</b> commit} other {<b>#</b> commits}}",
-      "aria": "Commits per week: {average, number} on average over the last {weeks} weeks"
+      "aria": "Contributions per week: {average, number} on average over the last {weeks} weeks",
+      "count": "{count, plural, one {<b>#</b> contribution} other {<b>#</b> contributions}}"
     },
     "languages": {
       "label": "Top languages",
@@ -118,17 +116,18 @@
     "profile": {
       "handle": "@{login}",
       "repos": "repos",
-      "stars": "stars",
-      "followers": "followers"
+      "followers": "followers",
+      "mergedPrs": "merged PRs"
     },
     "weekday": {
-      "label": "Commits by weekday",
-      "commits": "{count, plural, one {# commit} other {# commits}}",
-      "aria": "Commits by weekday: {list}"
+      "label": "Contributions by weekday",
+      "aria": "Contributions by weekday: {list}",
+      "count": "{count, plural, one {# contribution} other {# contributions}}"
     },
     "building": {
       "label": "Currently building"
-    }
+    },
+    "updated": "GitHub data · {date}"
   },
   "work": {
     "nav": "Work",

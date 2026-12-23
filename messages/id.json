@@ -85,11 +85,10 @@
     "nav": "Kini",
     "grid": "Grid modular · 12 kolom × modul 88px",
     "title": "Yang lagi saya kerjakan, <em>live.</em>",
-    "mock": "Data contoh · nanti tersambung ke API GitHub + Spotify",
     "heat": {
       "label": "Kontribusi GitHub",
       "period": "dalam setahun terakhir",
-      "streak": "beruntun {days, plural, other {# hari}}",
+      "streak": "beruntun terlama {days, plural, other {# hari}}",
       "less": "Sedikit",
       "more": "Banyak",
       "tooltip": "{count, plural, =0 {Tidak ada kontribusi} other {# kontribusi}}",
@@ -97,19 +96,18 @@
     },
     "spotify": {
       "label": "Sedang diputar",
-      "paused": "Dijeda",
       "nothing": "Lagi tidak memutar apa-apa",
-      "play": "Putar",
-      "pause": "Jeda",
-      "progress": "Posisi pemutaran"
+      "progress": "Posisi pemutaran",
+      "last": "Terakhir diputar",
+      "loading": "Menghubungi Spotify…"
     },
     "area": {
-      "label": "Commit per minggu",
+      "label": "Kontribusi per minggu",
       "period": "rata-rata · {weeks} minggu terakhir",
       "delta": "{value} vs sebelumnya",
       "week": "Minggu {current} dari {total}",
-      "commits": "{count, plural, other {<b>#</b> commit}}",
-      "aria": "Commit per minggu: rata-rata {average, number} selama {weeks} minggu terakhir"
+      "aria": "Kontribusi per minggu: rata-rata {average, number} selama {weeks} minggu terakhir",
+      "count": "{count, plural, other {<b>#</b> kontribusi}}"
     },
     "languages": {
       "label": "Bahasa teratas",
@@ -118,17 +116,18 @@
     "profile": {
       "handle": "@{login}",
       "repos": "repo",
-      "stars": "bintang",
-      "followers": "pengikut"
+      "followers": "pengikut",
+      "mergedPrs": "PR di-merge"
     },
     "weekday": {
-      "label": "Commit per hari",
-      "commits": "{count, plural, other {# commit}}",
-      "aria": "Commit per hari: {list}"
+      "label": "Kontribusi per hari",
+      "aria": "Kontribusi per hari: {list}",
+      "count": "{count, plural, other {# kontribusi}}"
     },
     "building": {
       "label": "Sedang dibangun"
-    }
+    },
+    "updated": "Data GitHub · {date}"
   },
   "work": {
     "nav": "Karya",

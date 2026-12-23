@@ -44,7 +44,7 @@ export default function HeatmapTile({ contributions, active }: HeatmapTileProps)
             <CountUp value={contributions.total} active={active} />
           </TileBig>
         </div>
-        <Badge>{t("streak", { days: contributions.streak })}</Badge>
+        <Badge>{t("streak", { days: contributions.longestStreak })}</Badge>
       </div>
       <div
         role="img"

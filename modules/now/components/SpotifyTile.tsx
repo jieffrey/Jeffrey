@@ -1,109 +1,153 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
-import type { SpotifyNowPlaying } from "@/lib/data/spotify";
+import type { SpotifyNowPlaying, SpotifyTrack } from "@/lib/data/spotify";
 import { usePrefersReducedMotion } from "@/hooks/use-media-query";
-import Magnetic from "@/common/components/hud/Magnetic";
 import s from "../now.module.css";
 import Tile, { TileLabel } from "./Tile";
 
-/**
- * Spotify now playing: spinning vinyl, equalizer, title / artist and a
- * progress bar with a live timer. The button pauses the local animation and
- * timer only; it does not control Spotify.
- */
-export default function SpotifyTile({ spotify }: { spotify: SpotifyNowPlaying }) {
-  const t = useTranslations("now.spotify");
-  const format = useFormatter();
-  const { track } = spotify;
-  const duration = Math.max(1, Math.round((track?.durationMs ?? 0) / 1000));
-  const reducedMotion = usePrefersReducedMotion();
-  // null until the visitor presses the button. Under reduced motion nothing
-  // ticks before that.
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const playing = choice ?? (spotify.isPlaying && !reducedMotion);
-  const [position, setPosition] = useState(Math.round(spotify.progressMs / 1000));
+const POLL_MS = 30_000;
+
+/** Asks /api/now-playing while the dashboard is near and the tab is visible. */
+function useNowPlaying(enabled: boolean) {
+  const [data, setData] = useState<SpotifyNowPlaying | null>(null);
 
   useEffect(() => {
-    if (!playing || !track) return;
+    if (!enabled) return;
+    let cancelled = false;
+    const load = async () => {
+      if (document.hidden) return;
+      try {
+        const response = await fetch("/api/now-playing");
+        if (!response.ok) return;
+        const next: SpotifyNowPlaying = await response.json();
+        if (!cancelled) setData(next);
+      } catch {
+        // Offline: keep showing the last answer.
+      }
+    };
+    load();
+    const timer = setInterval(load, POLL_MS);
+    document.addEventListener("visibilitychange", load);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", load);
+    };
+  }, [enabled]);
+
+  return data;
+}
+
+/**
+ * Spotify tile: what is playing now with a live timer, or the last track
+ * played. The vinyl only spins while something is actually playing.
+ */
+export default function SpotifyTile({ enabled }: { enabled: boolean }) {
+  const t = useTranslations("now.spotify");
+  const data = useNowPlaying(enabled);
+
+  if (!data?.track) {
+    return (
+      <Tile span="4x3">
+        <TileLabel>{t("label")}</TileLabel>
+        <div className={s.vinyl} data-playing={false} aria-hidden />
+        <p className="mt-auto text-center text-sm text-dim">
+          {data ? t("nothing") : t("loading")}
+        </p>
+      </Tile>
+    );
+  }
+
+  const { track, isPlaying, progressMs } = data;
+  return (
+    <Tile span="4x3" className="overflow-hidden">
+      <div className="flex items-center gap-2">
+        <span className={s.eq} data-playing={isPlaying} hidden={!isPlaying} aria-hidden>
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
+        <TileLabel>{isPlaying ? t("label") : t("last")}</TileLabel>
+        <span className="ml-auto font-mono text-[11px] text-dim">Spotify</span>
+      </div>
+      <div className={s.vinyl} data-playing={isPlaying} aria-hidden />
+      <a
+        href={track.url ?? undefined}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-auto flex min-w-0 items-center gap-3"
+      >
+        {track.albumArtUrl && (
+          <Image
+            src={track.albumArtUrl}
+            alt=""
+            width={56}
+            height={56}
+            unoptimized
+            className="size-14 shrink-0 rounded"
+          />
+        )}
+        <span className="min-w-0">
+          <b className="block truncate text-lg leading-tight font-extrabold tracking-[-0.02em]">
+            {track.title}
+          </b>
+          <span className="block truncate text-sm text-dim">{track.artist}</span>
+        </span>
+      </a>
+      {isPlaying && (
+        // Every poll restarts the timer from Spotify's own position.
+        <Progress key={`${track.url}-${progressMs}`} track={track} startMs={progressMs} />
+      )}
+    </Tile>
+  );
+}
+
+function Progress({ track, startMs }: { track: SpotifyTrack; startMs: number }) {
+  const t = useTranslations("now.spotify");
+  const format = useFormatter();
+  const reducedMotion = usePrefersReducedMotion();
+  const duration = Math.max(1, Math.round(track.durationMs / 1000));
+  const [position, setPosition] = useState(() =>
+    Math.min(duration, Math.round(startMs / 1000)),
+  );
+
+  useEffect(() => {
+    if (reducedMotion) return;
     const timer = setInterval(
-      () => setPosition((current) => (current + 1) % duration),
+      () => setPosition((current) => Math.min(duration, current + 1)),
       1000,
     );
     return () => clearInterval(timer);
-  }, [playing, track, duration]);
+  }, [duration, reducedMotion]);
 
   const clock = (seconds: number) =>
     `${format.number(Math.floor(seconds / 60))}:${format.number(seconds % 60, {
       minimumIntegerDigits: 2,
     })}`;
 
-  if (!track) {
-    return (
-      <Tile span="4x3">
-        <TileLabel>{t("label")}</TileLabel>
-        <p className="my-auto text-center text-sm text-dim">{t("nothing")}</p>
-      </Tile>
-    );
-  }
-
   return (
-    <Tile span="4x3" className="overflow-hidden">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className={s.eq} data-playing={playing} aria-hidden>
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          <TileLabel>{playing ? t("label") : t("paused")}</TileLabel>
-        </div>
-        <Magnetic>
-          <button
-            type="button"
-            onClick={() => setChoice(!playing)}
-            aria-label={playing ? t("pause") : t("play")}
-            className="flex size-11 items-center justify-center rounded-full bg-snow text-night"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              {playing ? (
-                <>
-                  <rect x="6" y="5" width="4" height="14" rx="1" />
-                  <rect x="14" y="5" width="4" height="14" rx="1" />
-                </>
-              ) : (
-                <path d="M7 5v14l12-7z" />
-              )}
-            </svg>
-          </button>
-        </Magnetic>
+    <div className="flex flex-col gap-1.5">
+      <div
+        role="progressbar"
+        aria-label={t("progress")}
+        aria-valuemin={0}
+        aria-valuemax={duration}
+        aria-valuenow={position}
+        aria-valuetext={`${clock(position)} / ${clock(duration)}`}
+        className="h-1 overflow-hidden rounded-full bg-edge"
+      >
+        <span
+          className="block h-full origin-left rounded-full bg-orange"
+          style={{ transform: `scaleX(${position / duration})` }}
+        />
       </div>
-      <div className={s.vinyl} data-playing={playing} aria-hidden />
-      <div>
-        <p className="text-xl leading-tight font-extrabold tracking-[-0.02em]">{track.title}</p>
-        <p className="text-sm text-dim">{track.artist}</p>
+      <div className="flex justify-between font-mono text-[11px] text-dim tabular-nums">
+        <span>{clock(position)}</span>
+        <span>{clock(duration)}</span>
       </div>
-      <div className="mt-auto flex flex-col gap-1.5">
-        <div
-          role="progressbar"
-          aria-label={t("progress")}
-          aria-valuemin={0}
-          aria-valuemax={duration}
-          aria-valuenow={position}
-          aria-valuetext={`${clock(position)} / ${clock(duration)}`}
-          className="h-1 overflow-hidden rounded-full bg-edge"
-        >
-          <span
-            className="block h-full origin-left rounded-full bg-orange"
-            style={{ transform: `scaleX(${position / duration})` }}
-          />
-        </div>
-        <div className="flex justify-between font-mono text-[11px] text-dim tabular-nums">
-          <span>{clock(position)}</span>
-          <span>{clock(duration)}</span>
-        </div>
-      </div>
-    </Tile>
+    </div>
   );
 }

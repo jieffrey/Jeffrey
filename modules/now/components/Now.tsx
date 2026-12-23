@@ -2,10 +2,9 @@
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { MotionConfig } from "motion/react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import type { GithubData } from "@/lib/data/github";
-import type { SpotifyNowPlaying } from "@/lib/data/spotify";
 import { motionOn } from "@/lib/motion";
 import ColumnsOverlay from "@/common/components/section/ColumnsOverlay";
 import SectionHeader from "@/common/components/section/SectionHeader";
@@ -33,7 +32,6 @@ const WeekdayTile = dynamic(() => import("./WeekdayTile"), {
 
 interface NowProps {
   github: GithubData;
-  spotify: SpotifyNowPlaying;
 }
 
 /**
@@ -41,8 +39,9 @@ interface NowProps {
  * Always dark. The section opens from a rounded inset card to full bleed,
  * then the tiles fly in.
  */
-export default function Now({ github, spotify }: NowProps) {
+export default function Now({ github }: NowProps) {
   const t = useTranslations("now");
+  const format = useFormatter();
   const section = useRef<HTMLElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
@@ -117,11 +116,14 @@ export default function Now({ github, spotify }: NowProps) {
             title={t.raw("title")}
             eyebrowClassName="text-dim [&_b]:text-lime"
           />
-          {!(github.live && spotify.live) && (
-            <span className="rounded-full border border-edge px-3 py-[7px] font-mono text-[11px] text-dim">
-              {t("mock")}
-            </span>
-          )}
+          <span className="rounded-full border border-edge px-3 py-[7px] font-mono text-[11px] text-dim">
+            {t("updated", {
+              date: format.dateTime(new Date(`${github.updatedAt}T00:00:00Z`), {
+                dateStyle: "medium",
+                timeZone: "UTC",
+              }),
+            })}
+          </span>
         </div>
         <div
           ref={grid}
@@ -139,10 +141,10 @@ export default function Now({ github, spotify }: NowProps) {
           ) : (
             <Tile span="8x3">{null}</Tile>
           )}
-          <SpotifyTile spotify={spotify} />
+          <SpotifyTile enabled={near} />
           {near ? (
             <AreaTile
-              weekly={github.weeklyCommits}
+              weekly={github.weekly}
               delta={github.weeklyDelta}
               active={active}
             />
@@ -156,7 +158,7 @@ export default function Now({ github, spotify }: NowProps) {
           )}
           <ProfileTile profile={github.profile} active={active} />
           {near ? (
-            <WeekdayTile commits={github.weekdayCommits} active={active} />
+            <WeekdayTile counts={github.weekdays} active={active} />
           ) : (
             <Tile span="4x2">{null}</Tile>
           )}

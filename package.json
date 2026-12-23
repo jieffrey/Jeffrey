@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "spotify:connect": "node scripts/spotify-connect.mjs",
     "i18n:check": "node scripts/check-i18n.mjs",
     "check": "bun run i18n:check && bun run typecheck && bun run lint"
   },
