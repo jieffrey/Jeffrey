@@ -91,6 +91,14 @@ Each section commits to one named grid and shows it in its eyebrow, e.g.
 | 07 | Cabinet | Diagonal | items along a 30° axis |
 | 08 | Contact | Axial | everything centered on one vertical axis |
 
+### Project mockups
+
+Work cards and case-study heroes show `ProjectMockup`: real screens in 3D-tilted
+devices on the project's color, one quiet pattern and one sticker. The stage is
+90 × 60 em (60 × 60 em in the primary card) and scales with container units. Layers
+move by depth through `--px`, `--py` (pointer) and `--sy` (scroll). The Line keeps
+the illustrated faces.
+
 ### Grid mode
 
 The `GRID` chip (state in `common/stores/grid.ts`, persisted in localStorage) sets
