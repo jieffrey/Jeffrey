@@ -45,8 +45,6 @@ export interface Project {
   /** How someone moves through the product, step by step. */
   steps?: Localized<{ title: string; text: string }[]>;
   highlights: Localized<string[]>;
-  /** The screens are mockups of the interface, not captures of the app. */
-  redrawn?: boolean;
   screenshots: ProjectScreenshot[];
   links: ProjectLink[];
 }
@@ -555,28 +553,52 @@ export const PROJECTS: Project[] = [
         "Upah lembur dihitung per blok 30 menit, dengan rekap per karyawan.",
       ],
     },
-    // The code and its screens belong to the company, so these are redrawn.
-    redrawn: true,
     screenshots: [
-      web(
-        "absensi/dashboard",
-        "HR dashboard with today's attendance and requests to approve",
-        "Dashboard HRD dengan kehadiran hari ini dan pengajuan yang menunggu",
-      ),
-      phone(
-        "absensi/mobile-clock-in",
-        780,
-        1688,
-        "Clock-in with face and location check",
-        "Absen masuk dengan cek wajah dan lokasi",
-      ),
-      phone(
-        "absensi/mobile-home",
-        780,
-        1688,
-        "Employee home after clocking in",
-        "Beranda karyawan setelah absen masuk",
-      ),
+      {
+        src: "/images/projects/absensi/employee.webp",
+        width: 1900,
+        height: 927,
+        alt: {
+          en: "Employee dashboard with clock-in, leave balance and weekly hours",
+          id: "Dashboard karyawan dengan absen masuk, sisa cuti, dan jam kerja mingguan",
+        },
+      },
+      {
+        src: "/images/projects/absensi/location.webp",
+        width: 1900,
+        height: 927,
+        alt: {
+          en: "Location check before the clock-out photo",
+          id: "Cek lokasi sebelum foto absen pulang",
+        },
+      },
+      {
+        src: "/images/projects/absensi/leave-requests.webp",
+        width: 1900,
+        height: 927,
+        alt: {
+          en: "Leave requests with their status, for the HR admin",
+          id: "Pengajuan izin beserta statusnya, untuk admin HRD",
+        },
+      },
+      {
+        src: "/images/projects/absensi/supervisor.webp",
+        width: 1900,
+        height: 927,
+        alt: {
+          en: "Supervisor dashboard with requests to approve or reject",
+          id: "Dashboard atasan dengan pengajuan untuk disetujui atau ditolak",
+        },
+      },
+      {
+        src: "/images/projects/absensi/admin.webp",
+        width: 1900,
+        height: 927,
+        alt: {
+          en: "HR admin dashboard with today's totals",
+          id: "Dashboard admin HRD dengan total hari ini",
+        },
+      },
     ],
     links: [],
   },

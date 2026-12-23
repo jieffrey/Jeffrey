@@ -151,7 +151,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
               </ul>
             )}
             <p className="font-mono text-xs tracking-chip text-muted">
-              {t(project.redrawn ? "redrawnNote" : "screenshotsNote")}
+              {t("screenshotsNote")}
             </p>
           </div>
         </DetailBlock>

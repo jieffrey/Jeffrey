@@ -149,6 +149,17 @@
   border-radius: 0 0 1.15em 1.15em;
 }
 
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.3em;
+  background: var(--color-print);
+  box-shadow:
+    0.2em 0.3em 0 color-mix(in srgb, var(--color-ink-static) 30%, var(--color-print)),
+    1.4em 2em 2em color-mix(in srgb, var(--color-ink-static) 34%, transparent),
+    4em 6em 7em color-mix(in srgb, var(--color-ink-static) 32%, transparent);
+}
+
 /* One diagonal reflection across the glass. */
 .phoneScreen::after,
 .browserScreen::after {
