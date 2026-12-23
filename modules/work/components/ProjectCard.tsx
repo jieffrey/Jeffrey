@@ -7,7 +7,7 @@ import { localize } from "@/lib/data/localized";
 import type { Project } from "@/lib/data/projects";
 import { motionOn } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import CoverFace from "@/modules/line/components/CoverFace";
+import ProjectMockup from "./ProjectMockup";
 
 export type ProjectRank = "primary" | "secondary" | "tertiary";
 
@@ -17,11 +17,18 @@ const SPAN: Record<ProjectRank, string> = {
   tertiary: "min-[961px]:col-span-4 min-[961px]:mt-10",
 };
 
+/** Width of the art: vw on small screens, px in the grid. */
+const FRAME: Record<ProjectRank, { mobile: number; desktop: number }> = {
+  primary: { mobile: 100, desktop: 760 },
+  secondary: { mobile: 100, desktop: 540 },
+  tertiary: { mobile: 100, desktop: 430 },
+};
+
 interface ProjectCardProps {
   project: Project;
   index: number;
   /**
-   * Place in the hierarchy: primary (7 columns × 2 rows, 560px art),
+   * Place in the hierarchy: primary (7 columns × 2 rows, 720px art),
    * secondary (5 columns) or tertiary (4 columns, row of three).
    */
   rank: ProjectRank;
@@ -29,8 +36,9 @@ interface ProjectCardProps {
 
 /**
  * One project in the hierarchical grid. The art reveals with a clip-path
- * curtain from the bottom, has inner parallax, and tilts in 3D toward the
- * cursor (±14°, elastic return).
+ * curtain from the bottom. The devices in the mockup shift by depth with the
+ * scroll and the cursor, and the whole frame tilts a little (±4°, elastic
+ * return).
  */
 export default function ProjectCard({ project, index, rank }: ProjectCardProps) {
   const primary = rank === "primary";
@@ -41,13 +49,12 @@ export default function ProjectCard({ project, index, rank }: ProjectCardProps) 
   const format = useFormatter();
   const root = useRef<HTMLAnchorElement>(null);
   const art = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const card = root.current;
       const frame = art.current;
-      if (!card || !frame || !inner.current || !motionOn()) return;
+      if (!card || !frame || !motionOn()) return;
 
       gsap.fromTo(
         frame,
@@ -60,12 +67,12 @@ export default function ProjectCard({ project, index, rank }: ProjectCardProps) 
           scrollTrigger: { trigger: card, start: "top 85%" },
         },
       );
+      // The devices drift apart while the card crosses the screen.
       gsap.fromTo(
-        inner.current,
-        { yPercent: -10, scale: 1.3 },
+        frame,
+        { "--sy": -1 },
         {
-          yPercent: 10,
-          scale: 1.08,
+          "--sy": 1,
           ease: "none",
           scrollTrigger: {
             trigger: card,
@@ -87,10 +94,14 @@ export default function ProjectCard({ project, index, rank }: ProjectCardProps) 
 
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
       const onMove = (e: PointerEvent) => {
-        const box = frame.getBoundingClientRect();
+        const box = card.getBoundingClientRect();
+        const x = ((e.clientX - box.left) / box.width - 0.5) * 2;
+        const y = ((e.clientY - box.top) / box.height - 0.5) * 2;
         gsap.to(frame, {
-          rotateY: ((e.clientX - box.left) / box.width - 0.5) * 14,
-          rotateX: -((e.clientY - box.top) / box.height - 0.5) * 14,
+          "--px": x,
+          "--py": y,
+          rotateY: x * 4,
+          rotateX: -y * 4,
           transformPerspective: 900,
           duration: 0.5,
           ease: "power3.out",
@@ -98,6 +109,8 @@ export default function ProjectCard({ project, index, rank }: ProjectCardProps) 
       };
       const onLeave = () => {
         gsap.to(frame, {
+          "--px": 0,
+          "--py": 0,
           rotateY: 0,
           rotateX: 0,
           duration: 1,
@@ -143,12 +156,11 @@ export default function ProjectCard({ project, index, rank }: ProjectCardProps) 
         ref={art}
         className={cn(
           "relative overflow-hidden rounded-3xl transition-shadow duration-300 will-change-transform [transform-style:preserve-3d] group-hover:shadow-[0_30px_60px_-30px] group-hover:shadow-ink-static/50",
-          primary ? "h-[380px] min-[961px]:h-[560px]" : "h-[220px]",
+          primary ? "h-[340px] min-[721px]:h-[480px] min-[961px]:h-[720px]"
+            : "h-[260px] min-[721px]:h-[400px] min-[961px]:h-[280px]",
         )}
       >
-        <div ref={inner} className="absolute inset-x-0 -inset-y-[12%] will-change-transform">
-          <CoverFace face={project.face} title={project.shortTitle} />
-        </div>
+        <ProjectMockup face={project.face} frameWidth={FRAME[rank]} />
       </div>
       <span data-text className="font-mono text-xs tracking-chip text-muted uppercase">
         {label}

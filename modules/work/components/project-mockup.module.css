@@ -1,0 +1,366 @@
+/* Product mockups. 1em = 1/90 of the stage width; see ProjectMockup.tsx. */
+
+.frame {
+  --bg: var(--color-paper-2);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background-color: var(--bg);
+  color: var(--color-ink-static);
+}
+
+/* Soft light from the top left, so the flat color gets some depth. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    120% 90% at 18% 0%,
+    color-mix(in srgb, var(--color-print) 45%, transparent),
+    transparent 60%
+  );
+}
+
+.frame {
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90em;
+  height: 60em;
+  /* Fits the stage in the frame, slightly over, so the art always bleeds. */
+  font-size: calc(min(100cqw / 90, 100cqh / 60) * 1.12);
+  transform: translate(-50%, -50%);
+  perspective: 170em;
+}
+
+.layer {
+  position: absolute;
+  left: calc(var(--x) * 1em);
+  top: calc(var(--y) * 1em);
+  width: calc(var(--w) * 1em);
+  transform: translate3d(
+      calc(var(--px, 0) * var(--depth) * -0.9em),
+      calc((var(--py, 0) * -0.7 + var(--sy, 0) * -1.6) * var(--depth) * 1em),
+      0
+    )
+    rotateX(calc(var(--rx) - var(--py, 0) * 4deg))
+    rotateY(calc(var(--ry) + var(--px, 0) * 5deg)) rotateZ(var(--rz));
+}
+
+@container (max-aspect-ratio: 5 / 4) {
+  .adaptive {
+    width: 60em;
+    font-size: calc(min(100cqw, 100cqh) / 60 * 1.04);
+  }
+
+  .adaptive .layer {
+    left: calc(var(--square-x) * 1em);
+    top: calc(var(--square-y) * 1em);
+    width: calc(var(--square-w) * 1em);
+  }
+}
+
+/* Devices */
+
+.phone,
+.browser {
+  --edge: color-mix(in srgb, var(--color-ink-static) 82%, var(--color-print));
+  position: relative;
+  /* Stacked shadows are the thickness of the device, then two soft ones. */
+  box-shadow:
+    0.12em 0.14em 0 var(--edge),
+    0.24em 0.28em 0 var(--edge),
+    0.36em 0.42em 0 var(--edge),
+    0.48em 0.56em 0 var(--edge),
+    0.6em 0.7em 0 var(--color-ink-static),
+    1.4em 2em 2em color-mix(in srgb, var(--color-ink-static) 32%, transparent),
+    4em 6em 7em color-mix(in srgb, var(--color-ink-static) 30%, transparent);
+}
+
+.phone {
+  padding: 0.55em;
+  border-radius: 3.3em;
+  background: var(--color-ink-static);
+  outline: 0.1em solid color-mix(in srgb, var(--color-print) 28%, transparent);
+  outline-offset: -0.18em;
+}
+
+.phoneScreen {
+  position: relative;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 2.8em;
+}
+
+.island {
+  position: absolute;
+  top: 1.7%;
+  left: 50%;
+  width: 29%;
+  height: 3.4%;
+  border-radius: 9em;
+  background: var(--color-vinyl);
+  transform: translateX(-50%);
+}
+
+.browser {
+  --edge: color-mix(in srgb, var(--color-ink-static) 70%, var(--color-print));
+  overflow: visible;
+  border-radius: 1.5em;
+  background: var(--color-ink-static);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  height: 3em;
+  padding: 0 1.4em;
+}
+
+.bar i {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-print) 30%, var(--color-ink-static));
+}
+
+.bar span {
+  width: 34%;
+  height: 1.5em;
+  margin: 0 auto;
+  border-radius: 9em;
+  background: color-mix(in srgb, var(--color-print) 14%, var(--color-ink-static));
+  /* Centers it against the three dots on the left. */
+  translate: -2.1em 0;
+}
+
+.browserScreen {
+  position: relative;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  margin: 0 0.4em 0.4em;
+  border-radius: 0 0 1.15em 1.15em;
+}
+
+/* One diagonal reflection across the glass. */
+.phoneScreen::after,
+.browserScreen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--color-print) 20%, transparent) 0 18%,
+    transparent 18.2% 100%
+  );
+  pointer-events: none;
+}
+
+.browserScreen::after {
+  opacity: 0.5;
+}
+
+.screen {
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Scenes: color and one quiet pattern each */
+
+.wavy {
+  --bg: var(--color-pink);
+  background-image: repeating-radial-gradient(
+    circle at 82% 40%,
+    transparent 0 6cqw,
+    color-mix(in srgb, var(--color-print) 32%, transparent) 6cqw 6.3cqw
+  );
+}
+
+.swms {
+  --bg: var(--color-yellow);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5cqw,
+    color-mix(in srgb, var(--color-orange) 26%, transparent) 5cqw 10cqw
+  );
+}
+
+.mst {
+  --bg: var(--color-teal);
+  background-image: repeating-radial-gradient(
+    ellipse 60% 80% at 88% 100%,
+    transparent 0 8%,
+    color-mix(in srgb, var(--color-ink-static) 22%, transparent) 8% 8.5%
+  );
+}
+
+.lapor {
+  --bg: var(--color-blue);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-print) 18%, transparent) 0.25cqw, transparent 0),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-print) 18%, transparent) 0.25cqw, transparent 0);
+  background-size: 7cqw 7cqw;
+}
+
+.absensi {
+  --bg: var(--color-lime);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink-static) 26%, transparent) 0.35cqw,
+    transparent 0.4cqw
+  );
+  background-size: 3.6cqw 3.6cqw;
+}
+
+.library {
+  --bg: var(--color-violet-2);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 5cqw,
+    color-mix(in srgb, var(--color-violet) 34%, transparent) 5cqw 8cqw,
+    transparent 8cqw 10cqw,
+    color-mix(in srgb, var(--color-print) 30%, transparent) 10cqw 11.5cqw
+  );
+}
+
+/* Stickers */
+
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 4em;
+  gap: 0.2em 1.6em;
+  padding: 1.6em 1.6em 1.5em 2em;
+  border-radius: 1.2em;
+  background: var(--color-yellow);
+  filter: drop-shadow(0.4em 0.5em 0 var(--color-ink-static))
+    drop-shadow(1em 1.6em 1.4em color-mix(in srgb, var(--color-ink-static) 35%, transparent));
+}
+
+.ticket b {
+  font-size: 1.5em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ticket span {
+  grid-row: 2;
+  font-size: 3.6em;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.ticket svg {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 100%;
+  height: 100%;
+  stroke: var(--color-ink-static);
+  stroke-width: 3;
+}
+
+.accuracy {
+  padding: 1.4em 1.7em 1.7em;
+  border-radius: 1.6em;
+  background: var(--color-print);
+  box-shadow:
+    0.4em 0.5em 0 var(--color-ink-static),
+    1.4em 2.2em 2.6em color-mix(in srgb, var(--color-ink-static) 35%, transparent);
+}
+
+.accuracy b {
+  display: block;
+  font-size: 3.7em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.accuracy svg {
+  display: block;
+  width: 100%;
+  margin-top: 0.8em;
+  fill: none;
+  stroke: var(--color-hair);
+  stroke-width: 8;
+}
+
+.accuracy path + path {
+  stroke: var(--color-orange);
+}
+
+.sos {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow:
+    0 0 0 1.1em color-mix(in srgb, var(--color-orange) 45%, transparent),
+    0 0 0 2.3em color-mix(in srgb, var(--color-orange) 22%, transparent),
+    1.4em 2.4em 3em 1em color-mix(in srgb, var(--color-ink-static) 35%, transparent);
+}
+
+.sos b {
+  font-size: 4.4em;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.pin,
+.clock {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0.4em 0.5em 0 var(--color-ink-static))
+    drop-shadow(1em 1.8em 1.4em color-mix(in srgb, var(--color-ink-static) 38%, transparent));
+}
+
+.pin path {
+  fill: var(--color-orange);
+}
+
+.pin circle {
+  fill: var(--color-print);
+}
+
+.clock circle:first-child {
+  fill: var(--color-print);
+  stroke: var(--color-ink-static);
+  stroke-width: 7;
+}
+
+.clock path {
+  fill: none;
+  stroke: var(--color-ink-static);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.clock circle:last-child {
+  fill: var(--color-orange);
+}
+
+.qr {
+  padding: 1.7em;
+  border-radius: 1.8em;
+  background: var(--color-print);
+  box-shadow:
+    0.4em 0.5em 0 var(--color-ink-static),
+    1.4em 2.2em 2.6em color-mix(in srgb, var(--color-ink-static) 35%, transparent);
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  fill: var(--color-ink-static);
+  fill-rule: evenodd;
+}
