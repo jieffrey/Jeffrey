@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Jeffrey Studios",
-    "title": "Jeffrey Studios — Kalsah, a curious developer",
+    "title": "Jeffrey Studios — Jeffrey, a curious developer",
     "description": "Portfolio of Jeffrey Kalsah Al Kautsar, a fullstack developer from Indonesia building web and mobile products with React, Next.js and React Native."
   },
   "common": {
@@ -54,10 +54,10 @@
     "grid": "Spatial grid · CSS 3D",
     "label": "The Line",
     "keyboardHint": "With a print focused, use the arrow keys to move between prints.",
-    "name": "Kalsah",
+    "name": "Jeffrey",
     "tagline": "a curious developer",
     "intro": "Web and mobile work, from the API to the last pixel. Eight things on one line. Scroll to walk it, click any print to jump in.",
-    "marquee": "Kalsah · Web & Mobile · Jeffreystudios · ",
+    "marquee": "Jeffrey · Web & Mobile · Jeffreystudios · ",
     "keepScrolling": "Keep scrolling",
     "print": {
       "goTo": "Go to {title}, print {current} of {total}"
@@ -142,7 +142,7 @@
     "nav": "About",
     "grid": "Baseline + column grid · 8pt baseline · 12 cols",
     "title": "About",
-    "statement": "I'm Kalsah, a full-stack developer who likes owning the whole thing: shaping the data, designing the API, and sweating the last pixel on web and mobile. I want the things I ship to feel <em>alive</em> when you touch them.",
+    "statement": "I'm Jeffrey, a full-stack developer who likes owning the whole thing: shaping the data, designing the API, and sweating the last pixel on web and mobile. I want the things I ship to feel <em>alive</em> when you touch them.",
     "notes": {
       "now": {
         "label": "Now",

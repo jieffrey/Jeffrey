@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Jeffrey Studios",
-    "title": "Jeffrey Studios — Kalsah, developer yang selalu penasaran",
+    "title": "Jeffrey Studios — Jeffrey, developer yang selalu penasaran",
     "description": "Portofolio Jeffrey Kalsah Al Kautsar, fullstack developer asal Indonesia yang membangun produk web dan mobile dengan React, Next.js, dan React Native."
   },
   "common": {
@@ -54,10 +54,10 @@
     "grid": "Grid spasial · CSS 3D",
     "label": "The Line",
     "keyboardHint": "Saat sebuah foto terfokus, gunakan tombol panah untuk berpindah antar foto.",
-    "name": "Kalsah",
+    "name": "Jeffrey",
     "tagline": "developer yang selalu penasaran",
     "intro": "Karya web dan mobile, dari API sampai piksel terakhir. Delapan hal di satu tali. Scroll untuk menyusurinya, klik foto mana pun untuk masuk.",
-    "marquee": "Kalsah · Web & Mobile · Jeffreystudios · ",
+    "marquee": "Jeffrey · Web & Mobile · Jeffreystudios · ",
     "keepScrolling": "Terus scroll",
     "print": {
       "goTo": "Buka {title}, foto {current} dari {total}"
@@ -142,7 +142,7 @@
     "nav": "Tentang",
     "grid": "Grid baseline + kolom · baseline 8pt · 12 kolom",
     "title": "Tentang",
-    "statement": "Saya Kalsah, full-stack developer yang suka memegang semuanya dari ujung ke ujung: merancang data, mendesain API, sampai merapikan piksel terakhir di web dan mobile. Saya ingin apa pun yang saya rilis terasa <em>hidup</em> saat disentuh.",
+    "statement": "Saya Jeffrey, full-stack developer yang suka memegang semuanya dari ujung ke ujung: merancang data, mendesain API, sampai merapikan piksel terakhir di web dan mobile. Saya ingin apa pun yang saya rilis terasa <em>hidup</em> saat disentuh.",
     "notes": {
       "now": {
         "label": "Kini",

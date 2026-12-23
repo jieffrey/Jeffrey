@@ -40,8 +40,8 @@ export const LINE_PRINTS: LinePrint[] = [
   {
     id: "about",
     face: "about",
-    title: same("Kalsah"),
-    faceTitle: same("Kalsah"),
+    title: same("Jeffrey"),
+    faceTitle: same("Jeffrey"),
     caption: { en: "About", id: "Tentang" },
     target: "about",
   },

@@ -114,7 +114,7 @@ export function getMockGithub(now: Date = new Date()): GithubData {
   return {
     live: false,
     profile: {
-      name: "Kalsah",
+      name: "Jeffrey",
       login: "jieffrey",
       avatarUrl: null,
       repos: 32,
