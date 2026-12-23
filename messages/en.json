@@ -239,7 +239,9 @@
     "next": "Next project",
     "metaTitle": "{title} — case study",
     "highlights": "Highlights",
-    "screenshotsNote": "People, numbers and events in the screenshots are sample data.",
+    "screenshotsNote": "People, numbers, maps and events in the screenshots are sample data.",
+    "redrawnNote": "These screens are redrawn for this portfolio, with sample data. The real app belongs to the company.",
+    "mockupAlt": "Mockup of {title} with its main screens",
     "linkKinds": {
       "live": "Live site",
       "github": "Source on GitHub",

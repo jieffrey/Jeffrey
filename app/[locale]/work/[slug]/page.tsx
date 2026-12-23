@@ -8,7 +8,7 @@ import { localize } from "@/lib/data/localized";
 import { PROJECTS, getProject, type ProjectScreenshot } from "@/lib/data/projects";
 import DetailShell, { DetailBlock, DetailMeta } from "@/common/components/detail/DetailShell";
 import { cn } from "@/lib/utils";
-import CoverFace from "@/modules/line/components/CoverFace";
+import ProjectMockup from "@/modules/work/components/ProjectMockup";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -59,7 +59,14 @@ export default async function WorkDetailPage({ params }: PageProps) {
       eyebrow={[t("eyebrow"), l(project.kind)]}
       title={project.title}
       lead={l(project.summary)}
-      hero={<CoverFace face={project.face} title={project.shortTitle} />}
+      hero={
+        <ProjectMockup
+          face={project.face}
+          frameWidth={{ mobile: 100, desktop: 1210 }}
+          priority
+          label={t("mockupAlt", { title: project.title })}
+        />
+      }
       meta={
         <>
           <DetailMeta label={t("role")}>{l(project.role)}</DetailMeta>
@@ -144,7 +151,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
               </ul>
             )}
             <p className="font-mono text-xs tracking-chip text-muted">
-              {t("screenshotsNote")}
+              {t(project.redrawn ? "redrawnNote" : "screenshotsNote")}
             </p>
           </div>
         </DetailBlock>

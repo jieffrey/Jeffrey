@@ -45,6 +45,8 @@ export interface Project {
   /** How someone moves through the product, step by step. */
   steps?: Localized<{ title: string; text: string }[]>;
   highlights: Localized<string[]>;
+  /** The screens are mockups of the interface, not captures of the app. */
+  redrawn?: boolean;
   screenshots: ProjectScreenshot[];
   links: ProjectLink[];
 }
@@ -127,7 +129,7 @@ export const PROJECTS: Project[] = [
         "Stadion 3D dengan section berwarna dan daftar kategori tiket",
       ),
       web(
-        "wavy/catalog",
+        "wavy/events",
         "Event catalog with category filters",
         "Katalog event dengan filter kategori",
       ),
@@ -140,6 +142,27 @@ export const PROJECTS: Project[] = [
         "wavy/check-in",
         "Check-in statistics with a duplicate scan flagged",
         "Statistik check-in dengan satu scan ganda yang ditandai",
+      ),
+      phone(
+        "wavy/mobile-event",
+        780,
+        1688,
+        "Event page with poster, date and venue in the mobile app",
+        "Halaman event dengan poster, tanggal, dan venue di aplikasi mobile",
+      ),
+      phone(
+        "wavy/mobile-ticket",
+        780,
+        1688,
+        "E-ticket with a QR code for the gate",
+        "E-tiket dengan QR untuk masuk gate",
+      ),
+      phone(
+        "wavy/mobile-calendar",
+        780,
+        1688,
+        "Event calendar in the mobile app",
+        "Kalender event di aplikasi mobile",
       ),
     ],
     links: [
@@ -326,10 +349,39 @@ export const PROJECTS: Project[] = [
         "Catatan medis dienkripsi dan hanya bisa dibuka saat keadaan darurat.",
       ],
     },
-    // Photos go in public/images/projects/mountain-safety-tracker/ as .webp, then here:
-    // web("mountain-safety-tracker/dashboard", "alt in English", "alt Indonesia") for 1440 × 900,
-    // phone("mountain-safety-tracker/tracking", width, height, "…", "…") for phone screens.
-    screenshots: [],
+    screenshots: [
+      web(
+        "mountain-safety-tracker/dashboard",
+        "Basecamp dashboard with trails, danger zones and hikers on a map",
+        "Dashboard basecamp dengan jalur, zona bahaya, dan pendaki di peta",
+      ),
+      web(
+        "mountain-safety-tracker/hiker-detail",
+        "Dashboard with the details of one hiker open",
+        "Dashboard dengan detail satu pendaki terbuka",
+      ),
+      phone(
+        "mountain-safety-tracker/mobile-home",
+        780,
+        1688,
+        "Mobile home with the active hike",
+        "Beranda mobile dengan pendakian yang sedang berjalan",
+      ),
+      phone(
+        "mountain-safety-tracker/mobile-tracking",
+        780,
+        1688,
+        "Live tracking with distance, elevation and the SOS button",
+        "Pelacakan langsung dengan jarak, elevasi, dan tombol SOS",
+      ),
+      phone(
+        "mountain-safety-tracker/mobile-sos",
+        780,
+        1688,
+        "Emergency screen with a hold-to-send SOS button",
+        "Layar darurat dengan tombol SOS yang ditahan",
+      ),
+    ],
     links: [],
   },
   {
@@ -385,6 +437,27 @@ export const PROJECTS: Project[] = [
         "laporaja/register",
         "LaporAja registration page",
         "Halaman pendaftaran LaporAja",
+      ),
+      phone(
+        "laporaja/mobile-home",
+        780,
+        1688,
+        "Mobile home with report totals, points and nearby reports",
+        "Beranda mobile dengan total laporan, poin, dan laporan sekitar",
+      ),
+      phone(
+        "laporaja/mobile-map",
+        780,
+        1688,
+        "Report map with one report open",
+        "Peta laporan dengan satu laporan terbuka",
+      ),
+      phone(
+        "laporaja/mobile-profile",
+        780,
+        1688,
+        "Profile with level and points",
+        "Profil dengan level dan poin",
       ),
     ],
     links: [
@@ -482,10 +555,29 @@ export const PROJECTS: Project[] = [
         "Upah lembur dihitung per blok 30 menit, dengan rekap per karyawan.",
       ],
     },
-    // Photos go in public/images/projects/absensi/ as .webp, then here:
-    // web("absensi/dashboard", "alt in English", "alt Indonesia") for 1440 × 900,
-    // phone("absensi/clock-in", width, height, "…", "…") for phone screens.
-    screenshots: [],
+    // The code and its screens belong to the company, so these are redrawn.
+    redrawn: true,
+    screenshots: [
+      web(
+        "absensi/dashboard",
+        "HR dashboard with today's attendance and requests to approve",
+        "Dashboard HRD dengan kehadiran hari ini dan pengajuan yang menunggu",
+      ),
+      phone(
+        "absensi/mobile-clock-in",
+        780,
+        1688,
+        "Clock-in with face and location check",
+        "Absen masuk dengan cek wajah dan lokasi",
+      ),
+      phone(
+        "absensi/mobile-home",
+        780,
+        1688,
+        "Employee home after clocking in",
+        "Beranda karyawan setelah absen masuk",
+      ),
+    ],
     links: [],
   },
   {

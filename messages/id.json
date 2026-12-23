@@ -239,7 +239,9 @@
     "next": "Proyek berikutnya",
     "metaTitle": "{title} — studi kasus",
     "highlights": "Sorotan",
-    "screenshotsNote": "Orang, angka, dan event di tangkapan layar adalah data contoh.",
+    "screenshotsNote": "Orang, angka, peta, dan event di tangkapan layar adalah data contoh.",
+    "redrawnNote": "Layar ini digambar ulang untuk portofolio, dengan data contoh. Aplikasi aslinya milik perusahaan.",
+    "mockupAlt": "Mockup {title} dengan layar utamanya",
     "linkKinds": {
       "live": "Situs live",
       "github": "Kode di GitHub",
