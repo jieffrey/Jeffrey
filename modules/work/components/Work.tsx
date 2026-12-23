@@ -7,8 +7,8 @@ import ProjectCard from "./ProjectCard";
 
 /**
  * 03 — Work. Hierarchical grid on 12 columns: one primary project
- * (cols 1–7, two rows), two secondary ones (cols 8–12) and a row of three
- * tertiary ones (4 columns each).
+ * (cols 1–7, two rows), two secondary ones (cols 8–12), a row of three
+ * tertiary ones (4 columns each) and a row of two wide ones (6 columns each).
  */
 export default function Work() {
   const t = useTranslations("work");
@@ -30,7 +30,7 @@ export default function Work() {
               key={project.slug}
               project={project}
               index={i}
-              rank={i === 0 ? "primary" : i < 3 ? "secondary" : "tertiary"}
+              rank={i === 0 ? "primary" : i < 3 ? "secondary" : i < 6 ? "tertiary" : "wide"}
             />
           ))}
         </div>

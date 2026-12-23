@@ -1,10 +1,10 @@
 import type { SectionId } from "@/lib/sections";
 import type { Localized } from "./localized";
-import { PROJECTS, type ProjectFace } from "./projects";
+import { PROJECTS, type LineProjectFace, type ProjectFace } from "./projects";
 
 export type PrintFaceId =
   | "about"
-  | ProjectFace
+  | LineProjectFace
   | "now"
   | "stack"
   | "cabinet"
@@ -26,16 +26,25 @@ export interface LinePrint {
 
 const same = (value: string): Localized => ({ en: value, id: value });
 
-const projectPrints: LinePrint[] = PROJECTS.map((project) => ({
-  id: project.slug,
-  face: project.face,
-  title: same(project.title),
-  faceTitle: same(project.shortTitle),
-  caption: same(project.shortTitle),
-  target: "work",
-}));
+/** Projects that are only in Work, so the line doesn't get too long. */
+const WORK_ONLY: readonly ProjectFace[] = ["vidly", "essence"];
 
-/** The prints in hanging order: About, every project, then the sections. */
+const isOnLine = (face: ProjectFace): face is LineProjectFace => !WORK_ONLY.includes(face);
+
+const projectPrints: LinePrint[] = PROJECTS.flatMap(({ slug, face, title, shortTitle }) =>
+  isOnLine(face)
+    ? {
+        id: slug,
+        face,
+        title: same(title),
+        faceTitle: same(shortTitle),
+        caption: same(shortTitle),
+        target: "work" as const,
+      }
+    : [],
+);
+
+/** The prints in hanging order: About, the main projects, then the sections. */
 export const LINE_PRINTS: LinePrint[] = [
   {
     id: "about",

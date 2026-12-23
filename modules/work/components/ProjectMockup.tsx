@@ -32,7 +32,7 @@ interface Device extends Layer {
 
 interface Sticker extends Layer {
   kind: "sticker";
-  sticker: "ticket" | "accuracy" | "sos" | "pin" | "clock" | "qr";
+  sticker: "ticket" | "accuracy" | "sos" | "pin" | "clock" | "qr" | "download" | "bottle";
 }
 
 interface Scene {
@@ -129,6 +129,24 @@ const SCENES: Record<ProjectFace, Scene> = {
       { kind: "browser", src: "tb-smart-library/login", x: 4, y: 4, w: 50, tilt: [14, 20, -6], depth: 0.6 },
       { kind: "browser", src: "tb-smart-library/landing", x: 25, y: 13, w: 62, tilt: [12, -18, 4], depth: 1.4 },
       { kind: "sticker", sticker: "qr", x: 11, y: 36, w: 16, tilt: [0, 0, -9], depth: 2.8 },
+    ],
+  },
+  vidly: {
+    className: s.vidly,
+    layers: [
+      { kind: "browser", src: "vidly/profile", x: 30, y: 2, w: 60, tilt: [14, -20, 5], depth: 0.6 },
+      { kind: "browser", src: "vidly/landing", x: 1, y: 13, w: 62, tilt: [12, 18, -4], depth: 1.3 },
+      { kind: "phone", src: "vidly/mobile-landing", x: 62, y: 9, w: 20.5, tilt: [8, -16, 6], depth: 2 },
+      { kind: "sticker", sticker: "download", x: 50, y: 42, w: 13, tilt: [0, 0, -8], depth: 2.8 },
+    ],
+  },
+  essence: {
+    className: s.essence,
+    layers: [
+      { kind: "browser", src: "jieffrey-essence/landing", x: 22, y: 5, w: 66, tilt: [14, -20, 5], depth: 0.6 },
+      { kind: "phone", src: "jieffrey-essence/mobile-product", x: 26, y: 17, w: 18.5, tilt: [8, -14, 5], depth: 1.3, plain: true },
+      { kind: "phone", src: "jieffrey-essence/mobile-flash-sale", x: 6, y: 7, w: 21, tilt: [8, 16, -6], depth: 2, plain: true },
+      { kind: "sticker", sticker: "bottle", x: 70, y: 32, w: 13, tilt: [0, 0, 9], depth: 2.8 },
     ],
   },
 };
@@ -288,6 +306,24 @@ function StickerArt({ sticker }: { sticker: Sticker["sticker"] }) {
           <circle cx="75" cy="75" r="68" />
           <path d="M75 75 38 57M75 75l-12-46" />
           <circle cx="75" cy="75" r="7" />
+        </svg>
+      );
+    case "download":
+      return (
+        <div className={s.download}>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+          </svg>
+        </div>
+      );
+    case "bottle":
+      return (
+        <svg className={s.bottle} viewBox="0 0 120 180">
+          <rect x="42" y="4" width="36" height="40" rx="6" />
+          <path d="M50 44h20v14H50z" />
+          <rect x="10" y="56" width="100" height="118" rx="16" />
+          <path d="M10 108h100v50a16 16 0 0 1-16 16H26a16 16 0 0 1-16-16z" />
+          <rect x="34" y="96" width="52" height="42" rx="3" />
         </svg>
       );
     case "qr":
