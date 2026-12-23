@@ -91,6 +91,26 @@ export default async function WorkDetailPage({ params }: PageProps) {
       <DetailBlock title={t("built")}>
         <p>{l(project.built)}</p>
       </DetailBlock>
+      {project.steps && (
+        <DetailBlock title={t("steps")}>
+          <ol className="flex flex-col gap-6">
+            {l(project.steps).map((step, i) => (
+              <li key={step.title} className="flex gap-5">
+                <span
+                  aria-hidden
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lime font-mono text-sm font-medium text-ink-static"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-bold text-ink">{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </DetailBlock>
+      )}
       <DetailBlock title={t("highlights")}>
         <ul className="flex flex-col gap-4">
           {l(project.highlights).map((highlight) => (
