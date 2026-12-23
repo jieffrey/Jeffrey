@@ -55,7 +55,7 @@ Copy `.env.example` to `.env`. All of them are optional locally.
 
 | Variable | What it does |
 |---|---|
-| `DOMAIN` | Public URL of the site without a trailing slash. Set it in production, or the metadata points to localhost. |
+| `DOMAIN` | Public URL of the site, used in the metadata. On Vercel it falls back to the project's production domain. |
 | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | From your app in the [Spotify dashboard](https://developer.spotify.com/dashboard) |
 | `SPOTIFY_REFRESH_TOKEN` | Written by `bun run spotify:connect` |
 | `GITHUB_TOKEN` | Raises the GitHub rate limit. Needs no scopes. |
