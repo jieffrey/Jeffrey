@@ -10,18 +10,18 @@ export interface BuildingItem {
 /** "Currently building" list on the Now dashboard. */
 export const BUILDING: BuildingItem[] = [
   {
-    name: "LaporAja",
-    status: { en: "final project · active", id: "tugas akhir · aktif" },
+    name: "Wavy",
+    status: { en: "school final · active", id: "proyek UKK · aktif" },
+    tone: "active",
+  },
+  {
+    name: "Absensi",
+    status: { en: "internship · active", id: "PKL · aktif" },
     tone: "active",
   },
   {
     name: "jeffreystudios v3",
-    status: { en: "this site · design", id: "situs ini · desain" },
-    tone: "other",
-  },
-  {
-    name: "Mountain Safety Tracker",
-    status: { en: "client · shipped", id: "klien · rilis" },
+    status: { en: "this site · building", id: "situs ini · dibangun" },
     tone: "other",
   },
 ];

@@ -23,6 +23,9 @@ export type StackIcon =
   | "tailwind"
   | "neon"
   | "shadcn"
+  | "express"
+  | "fastapi"
+  | "threejs"
   | "git"
   | "figma"
   | "vercel";
@@ -43,9 +46,9 @@ export interface StackRing {
 }
 
 /**
- * The stack, by ring. Taken from the prototype.
- * TODO(kalsah): adjust to your real stack. Motion, Zustand, next-intl and
- * bklit have no logo in Simple Icons; add `icon` once you have SVGs for them.
+ * The stack, by ring, from what the projects in ./projects.ts use. Motion,
+ * Zustand and next-intl have no logo in Simple Icons; add `icon` once there are
+ * SVGs for them.
  */
 export const STACK_RINGS: StackRing[] = [
   {
@@ -63,11 +66,13 @@ export const STACK_RINGS: StackRing[] = [
     radius: 35,
     items: [
       { name: "Hono", icon: "hono", bg: "orange" },
+      { name: "Express", icon: "express", bg: "print" },
       { name: "PostgreSQL", icon: "postgresql", bg: "blue", fg: "print" },
       { name: "React Native", icon: "react", bg: "lime" },
       { name: "Expo", icon: "expo", bg: "yellow" },
       { name: "Tailwind", icon: "tailwind", bg: "teal" },
       { name: "Neon", icon: "neon", bg: "print" },
+      { name: "FastAPI", icon: "fastapi", bg: "ink-static", fg: "paper-static" },
     ],
   },
   {
@@ -75,10 +80,10 @@ export const STACK_RINGS: StackRing[] = [
     radius: 48,
     items: [
       { name: "Motion", bg: "pink" },
+      { name: "Three.js", icon: "threejs", bg: "blue", fg: "print" },
       { name: "Zustand", bg: "print" },
       { name: "shadcn/ui", icon: "shadcn", bg: "ink-static", fg: "paper-static" },
       { name: "next-intl", bg: "lime" },
-      { name: "bklit", bg: "violet", fg: "print" },
       { name: "Git", icon: "git", bg: "orange" },
       { name: "Figma", icon: "figma", bg: "yellow" },
       { name: "Vercel", icon: "vercel", bg: "print" },

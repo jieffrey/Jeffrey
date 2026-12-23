@@ -7,7 +7,7 @@ import { splitWords } from "@/lib/split-text";
 import ColumnsOverlay from "@/common/components/section/ColumnsOverlay";
 import SectionHeader from "@/common/components/section/SectionHeader";
 
-const NOTES = ["now", "back", "front"] as const;
+const NOTES = ["now", "school", "back", "front"] as const;
 
 /**
  * 04 — About. Baseline + column grid: every line-height is a multiple of the

@@ -3,6 +3,8 @@ import { useRef, type ComponentType, type CSSProperties } from "react";
 import {
   SiBun,
   SiExpo,
+  SiExpress,
+  SiFastapi,
   SiFigma,
   SiGit,
   SiHono,
@@ -12,6 +14,7 @@ import {
   SiReact,
   SiShadcnui,
   SiTailwindcss,
+  SiThreedotjs,
   SiTypescript,
   SiVercel,
 } from "@icons-pack/react-simple-icons";
@@ -33,6 +36,9 @@ const ICONS: Record<StackIcon, ComponentType<{ size?: number; color?: string }>>
   tailwind: SiTailwindcss,
   neon: SiNeon,
   shadcn: SiShadcnui,
+  express: SiExpress,
+  fastapi: SiFastapi,
+  threejs: SiThreedotjs,
   git: SiGit,
   figma: SiFigma,
   vercel: SiVercel,
