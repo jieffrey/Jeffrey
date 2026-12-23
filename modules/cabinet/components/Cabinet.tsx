@@ -115,7 +115,7 @@ export default function Cabinet() {
                     key={achievement.slug}
                     href={`/achievements/${achievement.slug}`}
                     data-cursor="open"
-                    className="group relative ml-[calc(var(--i)*var(--step))] flex w-60 flex-col gap-2.5 min-[961px]:absolute min-[961px]:top-[calc(var(--i)*var(--step)*var(--slope))] min-[961px]:left-[calc(var(--i)*var(--step))] min-[961px]:ml-0"
+                    className="group relative ml-[calc(var(--i)*var(--step))] flex w-60 flex-col gap-2.5 min-[961px]:absolute min-[961px]:w-[clamp(180px,calc(var(--step)-24px),240px)] min-[961px]:top-[calc(var(--i)*var(--step)*var(--slope))] min-[961px]:left-[calc(var(--i)*var(--step))] min-[961px]:ml-0"
                     style={{ "--i": i } as CSSProperties}
                   >
                     <div data-object>

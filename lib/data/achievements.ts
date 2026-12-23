@@ -21,8 +21,11 @@ export interface Achievement {
   built: Localized;
   /** Photo or certificate under public/, e.g. "/images/achievements/x.webp". */
   image: { src: string; width: number; height: number } | null;
-  /** Drawing to hang on the line instead, where there is no image. */
-  art?: "duolingo" | "pull-shark";
+  /**
+   * Drawing to hang on the line instead, where there is no image. "pending" is
+   * an empty sheet that holds the place until the photo is there.
+   */
+  art?: "duolingo" | "pull-shark" | "pending";
   /** Color behind it. */
   tone: "violet" | "blue" | "teal" | "yellow" | "lime" | "pink";
   credentialUrl: string | null;
@@ -106,6 +109,28 @@ export const ACHIEVEMENTS: Achievement[] = [
     art: "pull-shark",
     tone: "yellow",
     credentialUrl: "https://github.com/jieffrey?achievement=pull-shark&tab=achievements",
+  },
+  {
+    slug: "uji-kompetensi",
+    kind: "certificate",
+    title: { en: "Competency Exam", id: "Uji Kompetensi Keahlian" },
+    issuer: { en: "SMK Taruna Bhakti, Depok", id: "SMK Taruna Bhakti, Depok" },
+    // Replace with the date on the certificate.
+    date: { en: "Coming soon", id: "Menyusul" },
+    about: {
+      en: "The certificate with my scores from the vocational competency exam (UKK) in software engineering. I'll hang it here as soon as I have it.",
+      id: "Sertifikat berisi nilai uji kompetensi keahlian (UKK) saya di jurusan Rekayasa Perangkat Lunak. Saya pajang di sini begitu sudah saya terima.",
+    },
+    built: {
+      en: "My exam project is Wavy, a concert ticketing platform I built with a teammate. I worked on the backend, plus parts of the web and the mobile app.",
+      id: "Proyek ujian saya adalah Wavy, platform tiket konser yang saya buat bersama satu rekan. Saya mengerjakan backend, ditambah sebagian web dan aplikasi mobile.",
+    },
+    // When the photo is there: save it as .webp in public/images/achievements,
+    // set `image` ({ src, width, height }), remove `art`, and move this to the top.
+    image: null,
+    credentialUrl: null,
+    art: "pending",
+    tone: "pink",
   },
 ];
 
